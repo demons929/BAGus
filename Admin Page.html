@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+       <meta charset = "UTF-8">
+       <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+
+       <title> Bagus - Admin Sign Up</title>
+</head>
+
+<body>
+       <h1>Bagus</h1>
+       <h2>Admin Registration</h2>
+
+       <p> Please fill the information below to create an admin account.</p>
+
+       <form action = "#" method = "post">
+
+              <!--Account Information-->
+              <h3> Account Information</h3>
+
+              <label for ="username"> Username:</label><br>
+              <input type ="text"
+                     id = "username"
+                     name = "username"
+                     required>
+              <br><br>
+
+              <label for = "email"> Email: </label><br>
+              <input type = "email"
+                     id = "email"
+                     name = "email"
+                     requried>
+              <br><br>
+
+              <label for = "password"> Password: </label><br>
+              <input type = "password"
+                     id = "password"
+                     name = "password"
+                     minlength = "6"
+                     maxlength = "8"
+                     pattern = "(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{6,8}"
+                     title = "6-8 characters including an uppercase letter, number, special character and no spaces"
+                     requried>
+              <br><br>
+
+              <label for = "comfirm_password"> Comfirm Password: </label><br>
+              <input type = "password"
+                     id = "comfirm_password"
+                     name = "comfirm_password"
+                     requried>
+              <br><br>
+              
+              <label for = "phone"> Phone Number: </label><br>
+              <input type = "tel"
+                     id = "phone"
+                     name = "phone"
+                     requried>
+              <br><br>
+
+              <!-- Personal Information-->
+              <h3>Personal Information</h3>
+
+              <label for = "fname"> First Name:</label><br>
+              <input type = "text"
+                     id = "fname"
+                     name = "fname"
+                     pattern = "[A-Za-a]+" 
+                     required>
+              <br><br>
+
+              <label for = "lname"> Last Name:</label><br>
+              <input type = "text"
+                     id = "lname"
+                     name = "lname"
+                     pattern = "[A-Za-a]+" 
+                     required>
+              <br><br>
+
+              <label for = "dob"> Date of Birth:</label><br>
+              <input type = "dob"
+                     id = "dob"
+                     name = "dob" 
+                     required>
+              <br><br>
+
+              <label for = "role"> Admin Role:</label><br>
+              <select id = "role" name ="role" required>
+                     <option value = ""> Select Role</option>
+                     <option value = "Administrator"> Administrator</option>
+                     <option value = "Product Manager"> Product Manager</option>
+                     <option value = "Customer Service"> Customer Service</option>
+              </select>
+              <br><br>
+
+              <!--Buttons-->
+              <button type ="submit"> Sign Up </button>
+              <button type ="reset"> Clear </button>
+
+       </form>
+
+       <p>
+       Already have an account?
+       <a href ="login.html"> Login </a>
+       </p>
+</body>
+</html>
