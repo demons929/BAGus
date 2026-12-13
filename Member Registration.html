@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+       <meta charset = "UTF-8">
+       <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+
+       <title> Bagus - Member Registration</title>
+</head>
+
+<body>
+
+       <h1>Bagus</h1>
+       <h2>Member Registration</h2>
+
+       <p> Please fill the information below to register.</p>
+</body>
+
+    <form id = "RegistrationForm"
+          action = "register.php"
+          method = "POST">
+        
+        <!--Username-->
+        <label for = "username"> Username:</label><br>
+        <input
+             type = "text"
+             id = "username"
+             name = "username"
+             maxlength = "50"
+             required>
+        <br><br>
+
+        <!--Email-->
+        <label for = "email"> Email:</label><br>
+        <input
+             type = "email"
+             id = "email"
+             name = "email"
+             maxlength = "100"
+             required>
+        <br><br>
+
+        <!--Password-->
+        <label for = "password"> Password:</label><br>
+        <input
+             type = "password"
+             id = "password"
+             name = "password"
+             minlength="6"
+             maxlength = "8"
+             pattern= "(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{6,8}"
+             title= "Password must contain 6-8 characters, at least one uppercase letter, one number, one special character and no spaces."
+             required>
+        <br>
+        <small>
+          Password must contain 6-7 characters including:
+          <ul>
+               <li>At least one uppercase letter</li>
+               <li>At least one number</li>
+               <li>At least one special character</li>
+               <li>No spaces</li>
+          </ul>
+        </small>
+
+          <!-- Comfirm Password-->
+          <label for = "comfirm_password"> Comfirm Password: </label><br>
+          <input type = "password"
+               id = "comfirm_password"
+               name = "comfirm_password"
+               minlength= "6"
+               maxlength= "8"
+               requried>
+          <br><br>
+
+          <h3>Personal Information</h3>
+
+               <!-- First Name-->
+              <label for = "fname"> First Name:</label><br>
+              <input type = "text"
+                     id = "fname"
+                     name = "fname"
+                     pattern = "[A-Za-a]+" 
+                     title = "First name must contain alphabets only."
+                     maxlength = "50"
+                     required>
+              <br><br>
+
+
+               <!-- Last Name-->
+              <label for = "lname"> Last Name:</label><br>
+              <input type = "text"
+                     id = "lname"
+                     name = "lname"
+                     pattern = "[A-Za-a]+" 
+                     title = "Last namr must contain alphabets only."
+                     maxlength = "50"
+                     required>
+              <br><br>
+
+              <!--Date of Birth-->
+              <label for ="dob"> Date of Birth:</label><br>
+              <input
+                    type = "date"
+                    id = "dob"
+                    name = "dob"
+                    required>
+               <br><br>
+
+               <!--Gender-->
+               <label for = "gender"> Gender:</label><br>
+               <select id = "gender" name = "gender"
+               required>
+                    <option value = ""> Select Gender</option>
+                    <option value = "Male"> Male</option>
+                    <option valie = "Female"> Female</option>
+               </select>
+               <br><br>
+
+               <!--Address-->
+              <label for ="address"> Address:</label><br>
+              <textarea
+                    id = "address"
+                    name = "address"
+                    rows ="3"
+                    cols = "40"
+                    maxlength = "255"
+                    required>
+               </textarea>
+               <br><br>
+
+               <!-- Submit Buttons-->
+              <button type ="submit"> Register </button>
+              <button type ="reset"> Clear </button>
+
+       </form>
+
+       <p>
+       Already have an account?
+       <a href ="login.html"> Login </a>
+       </p>
+</body>
+</html>
+
+<!-- Suggest need to do Javascript-->
