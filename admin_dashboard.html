@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin_global_style.css">
+    <link rel="stylesheet" href="admin_layout.css">
     <title>Bagus - Admin Dashboard</title>
 </head>
 <!-- Main Content of Dashboard -->
@@ -12,7 +13,9 @@
     <header class="topbar">
         <div class="brand">
             <!-- Bagus Logo -->
-            <img src="" alt="">
+            <div class="brand-logo">
+                B3
+            </div>
             <!-- Details -->
             <p>ADMIN</p>
         </div>
@@ -22,20 +25,49 @@
                 <p>ADMIN00001</p>
             </div>
             <!-- Profile Logo -->
-            <img src="" alt="">
+            <div class="profile-icon">
+                <span></span>
+            </div>
        </div>
     </header>
  
     <main class="layout">
         <nav class="sidebar">
             <ul>
-                <li><a href="">Dashboard</a></li>
-                <li><a href="">Orders</a></li>
-                <li><a href="">Members</a></li>
-                <li><a href="">Products</a></li>
-                <li><a href="">Reports</a></li>
+                <li class="active">
+                    <a href="">
+                        <span class="nav-icon">[D]</span>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                        <span class="nav-icon">[D]</span>
+                        Orders
+                    </a>
+                </li>
+                <li><a href="">
+                        <span class="nav-icon">[D]</span>
+                        Members
+                    </a>
+                </li>
+                <li><a href="">
+                        <span class="nav-icon">[D]</span>
+                        Products
+                    </a>
+                </li>
+                <li><a href="">
+                        <span class="nav-icon">[D]</span>
+                        Reports
+                    </a>
+                </li>
             </ul>
-            <button>Log Out</button>
+            <button>
+                <span class="nav-icon">
+                    [D]
+                </span>
+                Log Out
+            </button>
         </nav>
         <section class="dashboard">
             <h1>Dashboard</h1>
