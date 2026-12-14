@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+
+button{
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    width: 400px;
+    height: 60px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    
+    /*initially set the background and text color using CSS variables with fallback values*/
+    background-color: var(--btn-bg-color, #212427);
+    color: var(--btn-text-color, #ffffff);
+}
+
+button:hover {
+    box-shadow: inset 0px 0px 10px #ffffff80;
+}
+
+button:active {
+    background-color: var(--btn-text-color, #ffffff);
+    color: var(--btn-bg-color, #212427);
+    border: 2px solid var(--btn-bg-color, #212427);
+}
+
+.btn-burgundy {
+    --btn-bg-color: #800020;
+    --btn-text-color: #ffffff;
+}
