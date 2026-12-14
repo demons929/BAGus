@@ -6,6 +6,8 @@
     --text-color: #222222;
     --border-color: #DDDDDD;
     --secondary-text-color: #F0DFCE;
+    /* Adjust topbar height from this variable, everything is connected*/
+    --topbar-height: 62px; 
 }
 
 *,
