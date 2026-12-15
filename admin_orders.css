@@ -19,7 +19,3 @@
 
 }
 
-.button-rows button.active-button{
-    background-color: #800020;
-    color: var(--secondary-text-color);
-}
