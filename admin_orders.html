@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin_global_style.css">
+    <link rel="stylesheet" href="admin_layout.css">
+    <link rel="stylesheet" href="admin_components.css">
+    <link rel="stylesheet" href="admin_orders.css">
+    <title>Bagus - Admin Dashboard</title>
+</head>
+<!-- Main Content of Dashboard -->
+<body>
+    <!-- Header section -->
+    <header class="topbar">
+        <div class="brand">
+            <!-- Bagus Logo -->
+            <div class="brand-logo">
+                B3
+            </div>
+            <!-- Details -->
+            <p>ADMIN</p>
+        </div>
+       <div class="admin-profile">
+            <div class="admin-details">
+                <p>Hi, Jacky B</p>
+                <p>ADMIN00001</p>
+            </div>
+            <!-- Profile Logo -->
+            <div class="profile-icon">
+                <span></span>
+            </div>
+       </div>
+    </header>
+ 
+    <main class="layout">
+        <nav class="sidebar">
+            <ul>
+                <li class="">
+                    <a href="">
+                        <span class="nav-icon">[D]</span>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="">
+                        <span class="nav-icon">[D]</span>
+                        Orders
+                    </a>
+                </li>
+                <li><a href="">
+                        <span class="nav-icon">[D]</span>
+                        Members
+                    </a>
+                </li>
+                <li><a href="">
+                        <span class="nav-icon">[D]</span>
+                        Products
+                    </a>
+                </li>
+                <li><a href="">
+                        <span class="nav-icon">[D]</span>
+                        Reports
+                    </a>
+                </li>
+            </ul>
+            <button>
+                <span class="nav-icon">
+                    [D]
+                </span>
+                Log Out
+            </button>
+        </nav>
+        <section class="main-content">
+           <h1>Orders</h1>
+           <div class="order-summary">
+                <p>Total Orders</p>
+                <h2>128</h2>
+           </div>
+           <section class="orders">
+            <section class="button-rows">
+                <button class="active-button">ALL</button>
+                <button>PROCESSING</button>
+                <button>SHIPPED</button>
+                <button>DELIVERED</button>
+                <button>CANCELLED</button>
+            </section>
+            <table>
+                <thead>
+                    <tr>
+                    <th>ORDER NO.</th>
+                    <th>TOTAL (RM)</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                    </tr>
+                </thead>
+               <tbody>
+                    <tr>
+                    <td>#BG10033440</td>
+                    <td>159.90</td>
+                    <td>Processing</td>
+                    <td>img icon</td>
+                </tr>
+               </tbody> 
+            </table>
+        </section>
+        </section>
+    </main>
+
+</body>
+</html>
