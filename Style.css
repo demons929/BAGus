@@ -1,5 +1,40 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #212427;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2, p{
+    margin: 5px 0;
+}
+
+/* Big title e.g. Sign In, Create Account, etc.*/
+h1 {
+    font-size: 25px;
+}
+
+/* Medium title e.g. Product Name, Category, etc.*/
+h2 {
+    font-weight: 500;
+    font-size: 20px;
+
+}
+
+/* Body text e.g. Product description, terms and conditions, etc.*/
+p {
+    font-size: 16px;
+}
+
+/* Small text e.g. Copyright, disclaimers, etc. */
+small {
+    font-style: italic;
+    font-size: 12px;
+    color: #4B5563;
+}
 
 button{
     font-family: 'Poppins', sans-serif;
@@ -7,11 +42,12 @@ button{
     font-size: 20px;
     width: 400px;
     height: 60px;
+    margin: 5px 5px;
     padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
+    border: 2px solid var(--btn-bg-color, #212427);
+    border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
     
     /*initially set the background and text color using CSS variables with fallback values*/
     background-color: var(--btn-bg-color, #212427);
@@ -19,16 +55,41 @@ button{
 }
 
 button:hover {
-    box-shadow: inset 0px 0px 10px #ffffff80;
+    outline: 2px solid var(--btn-text-color, #ffffff);
+    outline-offset: -5px;
 }
 
 button:active {
     background-color: var(--btn-text-color, #ffffff);
     color: var(--btn-bg-color, #212427);
-    border: 2px solid var(--btn-bg-color, #212427);
 }
 
-.btn-burgundy {
+/* Create a new account */
+.btn-invert {
+    --btn-bg-color: #ffffff;
+    --btn-text-color: #212427;
+    border: 2px solid #212427;
+}
+
+/* Add product to cart*/
+.btn-add-to-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    padding: 0;
     --btn-bg-color: #800020;
-    --btn-text-color: #ffffff;
+}
+
+/* Matches your exact Google Icons configuration */
+.material-symbols-outlined {
+  font-size: 25px;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  line-height: 1;
+  user-select: none;
 }
