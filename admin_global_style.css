@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+/* Reset CSS properties */
+:root{
+    --primary-color: #210607;
+    --background-color: #FFFFFF;
+    --text-color: #222222;
+    --border-color: #DDDDDD;
+    --secondary-text-color: #F0DFCE;
+    /* Adjust topbar height from this variable, everything is connected*/
+    --topbar-height: 62px; 
+}
+
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
