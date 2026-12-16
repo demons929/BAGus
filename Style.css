@@ -1,7 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
 
 body {
     font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.5px;
     color: #212427;
     background-color: #f5f5f5;
     margin: 0;
@@ -62,6 +65,7 @@ button:hover {
 button:active {
     background-color: var(--btn-text-color, #ffffff);
     color: var(--btn-bg-color, #212427);
+    outline:none;
 }
 
 /* Create a new account */
@@ -71,25 +75,152 @@ button:active {
     border: 2px solid #212427;
 }
 
-/* Add product to cart*/
-.btn-add-to-cart {
+/* Default size for navbar & cart icons (overrides Google's 24px default) */
+.material-symbols-outlined {
+    font-size: 28px;
+    font-variation-settings: 'opsz' 28;
+}
+
+/* Smaller size for the 25x25 promo close button */
+.promo-close .material-symbols-outlined {
+    font-size: 20px;
+    font-variation-settings: 'opsz' 20;
+}
+
+.btn-add-to-cart,
+.nav-icon-btn,
+.promo-close {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 50px;
     height: 50px;
     padding: 0;
+}
+
+.nav-icon-btn, .promo-close {
+    margin: 0;
+    border: none;
+    border-radius: 50%; }
+
+.site-header {
+    margin: -20px -20px 20px -20px;
+}
+
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    background-color:#200104;
+    padding: 10px 20px;
+}
+
+/* Search Icon */
+.nav-left {
+    justify-self: start;
+}
+
+/* Logo from BAGUS Main.png */
+.nav-logo {
+    width: 300px;
+    height: 40px;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.nav-right {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Add product to cart (keeps 50x50, adds burgundy theme) */
+.btn-add-to-cart {
+    border-color: #800020;
     --btn-bg-color: #800020;
 }
 
-/* Matches your exact Google Icons configuration */
-.material-symbols-outlined {
-  font-size: 25px;
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
-  line-height: 1;
-  user-select: none;
+/* Navbar icon buttons (keeps 50x50, transparent circle) */
+.nav-icon-btn {
+    background-color: transparent;
+    --btn-text-color: #ffffff;
+}
+
+/* Promo Strip with Dismiss Button */
+.promo-bar {
+    margin: -20px -20px 20px -20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F0E1CF;
+    color: #200104;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 5px 45px;
+}
+
+/* Close (X) Button inside Promo Bar */
+.promo-close {
+    position: absolute;
+    right: 12px;
+    width: 25px;
+    height: 25px;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    --btn-bg-color: #F0E1CF;
+    --btn-text-color: #212427;
+}
+
+.promo-close:active {
+    --btn-text-color: #212427A6;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border-radius: 900px;
+    transition: background-color 0.25s ease, width 0.25s ease;
+}
+
+.search-input {
+    display: none;
+    border: none;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: #212427;
+    outline: none;
+    width: 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.search-toggle {
+    flex-shrink: 0;
+}
+
+/* Expanded pill state matching your mockup */
+.search-box.active {
+    background-color: #ffffff;
+    width: 300px;
+}
+
+.search-box.active .search-toggle {
+    --btn-bg-color: #ffffff;
+    --btn-text-color: #212427;
+}
+
+.search-box.active .search-input {
+    display: block;
+}
+
+/* Turn the browser's blue search clear (X) button into dark charcoal */
+.search-input::-webkit-search-cancel-button {
+    cursor: pointer;
+    filter: grayscale(100%) brightness(35%);
 }
