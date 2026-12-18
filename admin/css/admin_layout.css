@@ -23,7 +23,7 @@
     height: 40px;
     background-color: var(--primary-color);
     color: var(--background-color);
-    border: 1px solid var(--background-color);
+    border: 1px var(--background-color);
     display: flex;
     justify-content: center;
     align-items: center;

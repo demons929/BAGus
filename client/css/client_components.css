@@ -1,0 +1,40 @@
+.main-content{
+    flex: 1;
+    min-width: 0;
+    padding: 15px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+
+.stat-card{
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 20px;
+    gap:30px;
+}
+
+.orders{
+    background-color: var(--secondary-text-color);
+    padding: 10px 20px;
+}
+
+.orders table{
+    width: 100%;
+
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.orders th,
+.orders td{
+    text-align: left;
+    padding: 12px 10px;
+}
+
+.button-rows button.active-button{
+    background-color: #800020;
+    color: var(--secondary-text-color);
+}
