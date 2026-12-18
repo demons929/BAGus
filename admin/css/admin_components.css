@@ -1,4 +1,4 @@
-.dashboard{
+.main-content{
     flex: 1;
     min-width: 0;
     padding: 15px 30px;
@@ -7,11 +7,6 @@
     gap: 10px
 }
 
-.statistics{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 20px;
-}
 
 .stat-card{
     border: 1px solid black;
@@ -21,18 +16,25 @@
     gap:30px;
 }
 
-
+.orders{
+    background-color: var(--secondary-text-color);
+    padding: 10px 20px;
+}
 
 .orders table{
     width: 100%;
 
     table-layout: fixed;
     border-collapse: collapse;
-    background-color: var(--secondary-text-color);
 }
 
 .orders th,
 .orders td{
     text-align: left;
     padding: 12px 10px;
+}
+
+.button-rows button.active-button{
+    background-color: #800020;
+    color: var(--secondary-text-color);
 }

@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="admin_global_style.css">
-    <link rel="stylesheet" href="admin_layout.css">
-    <link rel="stylesheet" href="admin_dashboard.css">
+    <link rel="stylesheet" href="../css/admin_global_style.css">
+    <link rel="stylesheet" href="../css/admin_layout.css">
+    <link rel="stylesheet" href="../css/admin_components.css">
+    <link rel="stylesheet" href="../css/admin_orders.css">
     <title>Bagus - Admin Dashboard</title>
 </head>
 <!-- Main Content of Dashboard -->
@@ -35,13 +36,13 @@
     <main class="layout">
         <nav class="sidebar">
             <ul>
-                <li class="active">
+                <li class="">
                     <a href="">
                         <span class="nav-icon">[D]</span>
                         Dashboard
                     </a>
                 </li>
-                <li>
+                <li class="active">
                     <a href="">
                         <span class="nav-icon">[D]</span>
                         Orders
@@ -70,23 +71,20 @@
                 Log Out
             </button>
         </nav>
-        <section class="dashboard">
-            <h1>Dashboard</h1>
-            <section class="statistics">
-                <article class="stat-card">
-                    <p>Total Orders</p>
-                    <p>128</p>
-                </article>
-                <article class="stat-card">
-                    <p>Total Sales</p>
-                    <p>RM38,888</p>
-                </article>
-                <article class="stat-card">
-                    <p>Registered Users</p>
-                    <p>1,235</p>
-                </article>
+        <section class="main-content">
+           <h1>Orders</h1>
+           <div class="order-summary">
+                <p>Total Orders</p>
+                <h2>128</h2>
+           </div>
+           <section class="orders">
+            <section class="button-rows">
+                <button class="active-button">ALL</button>
+                <button>PROCESSING</button>
+                <button>SHIPPED</button>
+                <button>DELIVERED</button>
+                <button>CANCELLED</button>
             </section>
-            <section class="orders">
             <table>
                 <thead>
                     <tr>

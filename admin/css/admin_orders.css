@@ -1,0 +1,21 @@
+.order-summary{
+    display: flex;
+    flex-direction: column;
+    height: 100px;
+    gap: 15px;
+    padding: 12px 20px;
+    background-color: var(--secondary-text-color);
+}
+
+.button-rows{
+    display: flex;
+    gap:5px;
+}
+
+.button-rows button{
+    flex:1;
+    background-color: var(--secondary-text-color);
+    padding: 15px 0;
+
+}
+
