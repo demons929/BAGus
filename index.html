@@ -6,33 +6,42 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
     <link rel="stylesheet" href="client/css/client_global_style.css">
     <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="style.css">
     <script src="index.js" defer></script>
-    <title>Bagus - User Dashboard</title>
+    <script src="script.js" defer></script>
+    <title>BAGus</title>
 </head>
 <!-- Main Content of Dashboard -->
 <body>
     <!-- Header section -->
-    <header class="topbar">
-        <div class="searchbar">
-            <!-- Search -->
-            <div class="search">
-                <span class="material-icons">search</span>
+    <header class="site-header">
+        <!-- Top Main Bar -->
+        <div class="navbar">
+            <div class="nav-left search-box">
+                <button type="button" class="nav-icon-btn search-toggle" aria-label="Search">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+                <input type="search" class="search-input" placeholder="Search">
+            </div>
+            <a href="index.html">
+                <img class="nav-logo" src="brand_name.jpg" alt="BAGus Logo">
+            </a>
+            <div class="nav-right">
+                <button class="nav-icon-btn" aria-label="Shopping Bag">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                </button>
+                <button class="nav-icon-btn" aria-label="Account">
+                    <span class="material-symbols-outlined">person</span>
+                </button>
             </div>
         </div>
-        <div class="title">
-            <img src="img/brand_name.jpg" width="200" height="50">    
-        </div>
-        <div class="cart">
-            <span class="material-icons">shopping_cart</span>
-        </div>
-            <!-- Profile Logo -->
-            <div class="profile-icon">
-                <span class="material-icons">person</span>
-            </div>
     </header>
- 
-    <header class="promo">
-        <p>Up to 50% off, Free Delivery</p>
+
+    <header class="promo-bar">
+        <p>Up to 50% off. Free</p>
+        <button class="promo-close" aria-label="Dismiss">
+            <span class="material-symbols-outlined">close</span>
+        </button>
     </header>
 
     <main class="layout">
