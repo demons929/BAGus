@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link rel="stylesheet" href="client/css/client_global_style.css">
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+    <title>Bagus - User Dashboard</title>
+</head>
+<!-- Main Content of Dashboard -->
+<body>
+    <!-- Header section -->
+    <header class="topbar">
+        <div class="searchbar">
+            <!-- Search -->
+            <div class="search">
+                <span class="material-icons">search</span>
+            </div>
+        </div>
+        <div class="title">
+            <img src="img/brand_name.jpg" width="200" height="50">    
+        </div>
+        <div class="cart">
+            <span class="material-icons">shopping_cart</span>
+        </div>
+            <!-- Profile Logo -->
+            <div class="profile-icon">
+                <span class="material-icons">person</span>
+            </div>
+    </header>
+ 
+    <header class="promo">
+        <p>Up to 50% off, Free Delivery</p>
+    </header>
+
+    <main class="layout">
+        <!-- Hero carousel ads which can slide -->
+        <section class="hero-carousel" aria-label="Featured Collections">
+            <div class="hero-track" id="heroTrack">
+                <!-- Slide 1 -->
+                <div class="hero-slide">
+                    <h1 class="hero-heading">Define Your<br>Presence</h1>
+                    <img src="img/logo.jpg" class="hero-heading" width="100">
+                </div>
+                <!-- Slide 2 -->
+                <div class="hero-slide">
+                    <img src="img/ad/ad1.jpg" class="hero-pics">
+                </div>
+                <!-- Slide 3 -->
+                <div class="hero-slide">
+                    <img src="img/ad/ad2.jpg" class="hero-pics">
+                </div>
+                <!-- Slide 4 -->
+                <div class="hero-slide">
+                    <img src="img/ad/ad3.jpg" class="hero-pics">
+                </div>
+                <!-- Slide 5 -->
+                <div class="hero-slide">
+                    <img src="img/ad/ad4.jpg" class="hero-pics">
+                </div>
+            </div>
+            <div class="hero-dots" role="tablist" aria-label="Slide controls">
+                <button class="hero-dot active" data-index="0" aria-label="Slide 1"></button>
+                <button class="hero-dot" data-index="1" aria-label="Slide 2"></button>
+                <button class="hero-dot" data-index="2" aria-label="Slide 3"></button>
+                <button class="hero-dot" data-index="3" aria-label="Slide 4"></button>
+                <button class="hero-dot" data-index="4" aria-label="Slide 5"></button>
+            </div>
+        </section>
+
+        <!-- Sort -->
+        <section>
+            <div class="toolbar">
+                <div class="dropdown">
+                    <button class="btn" id="categoryBtn" type="button">
+                        <span class="material-icons" id="categoryIcon">category</span>
+                        <span id="categoryLabel">Category: All</span>
+                        <span class="material-icons">expand_more</span>
+                    </button>
+                    <ul class="dropdown-menu" id="categoryMenu"></ul>
+                </div>
+
+                    <button class="btn" id="priceSortBtn" type="button">
+                    <span class="material-icons" id="priceSortIcon">arrow_upward</span>
+                    <span id="priceSortLabel">Price: Low to High</span>
+                    </button>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+
+            
+            
+        </section>
+    </main>
+
+</body>
+</html>
+
+
+
+
