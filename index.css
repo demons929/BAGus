@@ -23,7 +23,7 @@
     height: 30px;
     background-color: var(--primary-color);
     color: var(--background-color);
-    border: 1px solid var(--background-color);
+    border: 1px var(--background-color);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -38,26 +38,19 @@
 }
 
 .cart{
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-right: 40px;
-}
-
-/* Right side styling */
-.profile{
-    display: flex;
-    justify-content: center;
-    gap: 1px;
-    margin-right: 20px;
+    font-variation-settings:
+    'FILL' 0,
+    'wght'400,
+    'GRAD' 0,
+    'opsz' 24
 }
 
 .profile-icon{
-  font-variation-settings:
-  'FILL' 0,
-  'wght' 400,
-  'GRAD' 0,
-  'opsz' 24
+    font-variation-settings:
+    'FILL' 0,
+    'wght'400,
+    'GRAD' 0,
+    'opsz' 24
 }
 /* Until here all belongs to the top bar */
 
