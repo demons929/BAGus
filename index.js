@@ -38,6 +38,76 @@ heroDots.forEach((dot) => {
     });
 });
 
+// Login Modal
+const modal = document.getElementById('loginForm');
+const loginCloseBtn = document.getElementById('loginCloseBtn');
+
+function closeLoginModal() {
+    if (!modal) return;
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+}
+
+// Close when clicking the dark backdrop outside .modal-content
+if (modal) {
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            closeLoginModal();
+        }
+    });
+}
+
+// Close when clicking the × button
+if (loginCloseBtn) {
+    loginCloseBtn.addEventListener('click', closeLoginModal);
+}
+
+// Close when pressing Escape
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && modal.style.display === 'block') {
+        closeLoginModal();
+    }
+});
+
+// Login validation
+const email = document.getElementById('email');
+const myInput = document.getElementById('psw');
+const messageBox = document.getElementById('message');
+const capital = document.getElementById('capital');
+const number = document.getElementById('number');
+const length = document.getElementById('length');
+const special = document.getElementById('special');
+
+function setRuleState(el, isValid) {
+    if (!el) return;
+    el.classList.toggle('valid', isValid);
+    el.classList.toggle('invalid', !isValid);
+}
+
+if (myInput && messageBox) {
+    myInput.addEventListener('focus', () => {
+        messageBox.style.display = 'block';
+    });
+
+    myInput.addEventListener('blur', () => {
+        messageBox.style.display = 'none';
+    });
+
+    myInput.addEventListener('input', () => {
+        const val = myInput.value;
+        setRuleState(capital, /[A-Z]/.test(val));
+        setRuleState(number, /[0-9]/.test(val));
+        setRuleState(length, val.length >= 6 && val.length <= 8);
+        setRuleState(special, /[^A-Za-z0-9\s]/.test(val));
+    });
+}
+
+const loginBtn   = document.getElementById('loginBtn');
+
+loginBtn.addEventListener('toggle', () =>{
+    
+})
+
 // Toggle category menu on click
 categoryBtn.addEventListener('click', (e) => {
     e.stopPropagation();

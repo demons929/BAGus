@@ -24,21 +24,21 @@
                 <input type="search" class="search-input" placeholder="Search">
             </div>
             <a href="index.html">
-                <img class="nav-logo" src="brand_name.jpg" alt="BAGus Logo">
+                <img class="nav-logo" src="img/brand_name.jpg" alt="BAGus Logo">
             </a>
             <div class="nav-right">
                 <button class="nav-icon-btn" aria-label="Shopping Bag">
                     <span class="material-symbols-outlined">shopping_bag</span>
                 </button>
-                <button class="nav-icon-btn" aria-label="Account">
+                <button class="nav-icon-btn" aria-label="Account" onclick="document.getElementById('loginForm').style.display='block'" style="width:auto;">
                     <span class="material-symbols-outlined">person</span>
                 </button>
-            </div>
+            </div>        
         </div>
     </header>
 
     <header class="promo-bar">
-        <p>Up to 50% off. Free</p>
+        <p>Up to 50% off. Free Delivery</p>
         <button class="promo-close" aria-label="Dismiss">
             <span class="material-symbols-outlined">close</span>
         </button>
@@ -98,11 +98,40 @@
             </div>
 
             <div class="product-grid" id="productGrid"></div>
-
-            
-            
         </section>
     </main>
+
+    <div class="modal" id="loginForm" aria-hidden="true">
+        <div class="modal-content">
+            <button type="button" class="modal-close" id="loginCloseBtn" aria-label="Close login modal">×</button>
+
+            <form action="client/php/login.php" method="post">
+                <div class="container">
+                    <h1>Login</h1>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    <label for="psw">Password</label>
+                    <input type="password"
+                        id="psw"
+                        name="psw"
+                        pattern="(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{6,8}"
+                        minlength="6"
+                        maxlength="8"
+                        title="6-8 characters, with at least 1 uppercase, 1 number, 1 special character, and no spaces"
+                        required>
+                    <button type="submit" id="loginBtn" value="Submit">Submit</button>
+                </div>
+            </form>
+
+            <div id="message">
+                <h3>Password must contain the following:</h3>
+                <p id="capital" class="invalid">A <b>capital (uppercase)</b> letter</p>
+                <p id="number" class="invalid">A <b>number</b></p>
+                <p id="length" class="invalid">Between <b>6-8 characters</b></p>
+                <p id="special" class="invalid">A <b>Special</b> letter</p>
+            </div>
+        </div>
+    </div>
 
 </body>
 </html>
