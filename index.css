@@ -263,3 +263,144 @@
     color: #555;
     padding: 24px;
 }
+
+input[type=text], input[type=password] {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.container {
+  padding: 16px;
+}
+
+/* Login Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.55);
+    overflow-y: auto;
+}
+
+.modal-content {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 320px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #212427;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+    outline: none;
+}
+
+/* Style the container for inputs */
+#loginForm .container {
+    background-color: #f1f1f1;
+    padding: 16px;
+}
+
+/* Scoped input styling (won't affect checkbox or search bar) */
+#loginForm input[type="email"],
+#loginForm input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-top: 6px;
+    margin-bottom: 16px;
+}
+
+/* Scoped submit button (overrides global 400px button in Style.css) */
+#loginForm button[type="submit"] {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #04AA6D;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#loginForm button[type="submit"]:hover {
+    background-color: #039660;
+    outline: none;
+}
+
+/* The message box is shown when the user clicks on the password field */
+#message {
+    display: none;
+    background: #ffffff;
+    color: #000;
+    padding: 16px 24px;
+    border-top: 1px solid #ddd;
+}
+
+#message p {
+    padding: 6px 30px;
+    font-size: 14px;
+}
+
+.valid {
+    color: green;
+}
+
+.valid::before {
+    position: relative;
+    left: -24px;
+    content: "\2714";
+}
+
+.invalid {
+    color: red;
+}
+
+.invalid::before {
+    position: relative;
+    left: -24px;
+    content: "\2716";
+}
+
+/* Add animation (fade in the popup) */
+@-webkit-keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity:1 ;}
+}
