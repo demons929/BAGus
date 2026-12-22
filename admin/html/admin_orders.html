@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="../css/admin_global_style.css">
     <link rel="stylesheet" href="../css/admin_layout.css">
     <link rel="stylesheet" href="../css/admin_components.css">
-    <link rel="stylesheet" href="../css/admin_orders.css">
+    <link rel="stylesheet" href="../css/admin_orders.css?v=2">
     <title>Bagus - Admin Dashboard</title>
 </head>
 <!-- Main Content of Dashboard -->
@@ -37,13 +37,13 @@
         <nav class="sidebar">
             <ul>
                 <li class="">
-                    <a href="">
+                    <a href="admin_dashboard.html">
                         <span class="nav-icon">[D]</span>
                         Dashboard
                     </a>
                 </li>
                 <li class="active">
-                    <a href="">
+                    <a href="admin_orders.html">
                         <span class="nav-icon">[D]</span>
                         Orders
                     </a>
@@ -53,7 +53,7 @@
                         Members
                     </a>
                 </li>
-                <li><a href="">
+                <li><a href="admin_products.html">
                         <span class="nav-icon">[D]</span>
                         Products
                     </a>
@@ -64,18 +64,20 @@
                     </a>
                 </li>
             </ul>
+            <a href="../../client/php/logout.php">
             <button>
                 <span class="nav-icon">
                     [D]
                 </span>
                 Log Out
             </button>
+            </a>
         </nav>
         <section class="main-content">
            <h1>Orders</h1>
            <div class="order-summary">
                 <p>Total Orders</p>
-                <h2>128</h2>
+                <h2 id="totalOrders">0</h2>
            </div>
            <section class="orders">
             <section class="button-rows">
@@ -94,7 +96,7 @@
                     <th>ACTION</th>
                     </tr>
                 </thead>
-               <tbody>
+               <tbody id="orderTable">
                     <tr>
                     <td>#BG10033440</td>
                     <td>159.90</td>
@@ -107,5 +109,7 @@
         </section>
     </main>
 
+    <script src="../js/admin_orders.js"></script>
+    <script src="../js/admin_status.js"></script>
 </body>
 </html>

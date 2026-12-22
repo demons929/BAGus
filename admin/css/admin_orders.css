@@ -19,3 +19,41 @@
 
 }
 
+.status-text{
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* Processing - Yellow */
+.status-text.processing{
+    background-color: #FFF5B5 !important;
+    color: #A5A000 !important;
+}
+
+/* Shipped - Light Green */
+.status-text.shipped{
+    background-color: #DDFBE4 !important;
+    color: #18B83B !important;
+}
+
+/* Delivered - Green */
+.status-text.delivered{
+    background-color: #B9F7C0;
+    color: #168B29;
+}
+
+/* Cancelled - Red */
+.status-text.cancelled{
+    background-color: #FFE0E0;
+    color: #C62828;
+}
+
+/* Pending - Orange */
+.status-text.pending{
+    background-color: #FFE0E0;
+    color: #B45F06;
+}
