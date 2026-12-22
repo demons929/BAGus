@@ -40,6 +40,9 @@
             <p>Unlock 10% off* and receive the latest style updates.<br>*Valid on your first purchase</p>
         </div>
 
+        <!-- Inline feedback message (shown if server returns a validation error) -->
+        <div id="formErrorBanner" class="form-error-banner" hidden></div>
+
         <form id="RegistrationForm" action="client/php/register.php" method="POST">
             <div class="form-grid">
                 <!-- Row 1: Username & Email -->
@@ -115,8 +118,13 @@
                     <small id="matchMessage"></small>
                 </div>
 
-                <!-- Row 5: Full-Width Address -->
-                <div class="form-group full-width">
+                <!-- Row 5: Phone Number & Address -->
+                <div class="form-group">
+                    <label for="phone">Phone Number (Optional)</label>
+                    <input type="tel" id="phone" name="phone" maxlength="15" placeholder="e.g. 012-3456789">
+                </div>
+
+                <div class="form-group">
                     <label for="address">Address</label>
                     <textarea id="address" name="address" rows="2" maxlength="255" required></textarea>
                 </div>
@@ -124,7 +132,7 @@
 
             <!-- Submit Button -->
             <div class="form-actions">
-                <button type="submit" class="btn-submit">CREATE AN ACCOUNT</button>
+                <button type="submit" class="btn-invert">CREATE AN ACCOUNT</button>
             </div>
 
             <!-- Marketing Opt-in Checkbox -->
