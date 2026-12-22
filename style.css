@@ -204,7 +204,7 @@ button:active {
     flex-shrink: 0;
 }
 
-/* Expanded pill state matching your mockup */
+/* Expanded pill state */
 .search-box.active {
     background-color: #ffffff;
     width: 300px;

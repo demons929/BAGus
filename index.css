@@ -349,10 +349,12 @@ input[type=text], input[type=password] {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background-color: rgba(0, 0, 0, 0.4); /* softer backdrop */
-    backdrop-filter: blur(2px);          /* optional soft blur */
+    /* softer backdrop */
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
     overflow-y: auto;
-    animation: fadeIn 0.25s ease;        /* connects your existing @keyframes */
+    /* connects existing @keyframes */
+    animation: fadeIn 0.25s ease;
 }
 
 .modal-content {
