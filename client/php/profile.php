@@ -3,7 +3,14 @@ header('Content-Type: application/json');
 require_once '../../connect.php';
 
 // Optional ?user_id=U006; defaults to the first member row for testing
-$userId = $_GET['user_id'] ?? '';
+session_start();
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'member') {
+    http_response_code(401);
+    echo json_encode(['error' => 'Not logged in']);
+    exit;
+}
+
+$userId = $_SESSION['user_id'];
 
 if ($userId !== '') {
     $stmt = $conn->prepare(
