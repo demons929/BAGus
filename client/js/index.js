@@ -21,22 +21,81 @@ const priceSortLabel = document.getElementById('priceSortLabel');
 const productGrid   = document.getElementById('productGrid');
 const heroTrack     = document.getElementById('heroTrack');
 const heroDots      = document.querySelectorAll('.hero-dot');
+const heroPrev      = document.getElementById('heroPrev');
+const heroNext      = document.getElementById('heroNext');
+const heroCarousel  = document.querySelector('.hero-carousel');
 
-// Hero carousel controls
-function goToSlide(index) {
-    if (!heroTrack) return;
-    heroTrack.style.transform = `translateX(-${index * 100}%)`;
+let currentSlide = 0;
+const totalSlides = heroDots.length;
+let autoSlideTimer;
+
+function updateDots(index) {
     heroDots.forEach((dot, i) => {
         dot.classList.toggle('active', i === index);
     });
 }
 
-heroDots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-        const index = Number(dot.dataset.index);
-        goToSlide(index);
+function goToSlide(index) {
+    if (!heroTrack || totalSlides === 0) return;
+    currentSlide = (index + totalSlides) % totalSlides; // wraps around both ends
+    heroTrack.scrollTo({
+        left: currentSlide * heroTrack.clientWidth,
+        behavior: 'smooth'
     });
-});
+    updateDots(currentSlide);
+}
+
+function startAutoSlide() {
+    stopAutoSlide();
+    autoSlideTimer = setInterval(() => {
+        goToSlide(currentSlide + 1);
+    }, 4000); // change 4000 to adjust delay (ms)
+}
+
+function stopAutoSlide() {
+    clearInterval(autoSlideTimer);
+    }
+
+    heroDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+            goToSlide(Number(dot.dataset.index));
+            startAutoSlide(); // reset timer after manual click
+        });
+    });
+
+    if (heroPrev) {
+        heroPrev.addEventListener('click', () => {
+            goToSlide(currentSlide - 1);
+            startAutoSlide();
+        });
+    }
+
+    if (heroNext) {
+        heroNext.addEventListener('click', () => {
+            goToSlide(currentSlide + 1);
+            startAutoSlide();
+        });
+    }
+
+    // Keep dots synced when user swipes or scrolls manually
+    if (heroTrack) {
+        heroTrack.addEventListener('scroll', () => {
+            const index = Math.round(heroTrack.scrollLeft / heroTrack.clientWidth);
+            if (index !== currentSlide && index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateDots(currentSlide);
+            }
+        });
+    }
+
+    // Pause auto-scroll on hover
+    if (heroCarousel) {
+        heroCarousel.addEventListener('mouseenter', stopAutoSlide);
+        heroCarousel.addEventListener('mouseleave', startAutoSlide);
+    }
+
+startAutoSlide();
+
 
 // Toggle category menu on click
 categoryBtn.addEventListener('click', (e) => {
@@ -103,7 +162,22 @@ function renderProducts(products) {
         stock.className = 'product-stock';
         stock.textContent = `Stock: ${product.Stock_Quantity}`;
 
-        card.append(name, category, description, price, stock);
+        const addToCartBtn = document.createElement('button');
+        addToCartBtn.type = 'button';
+        addToCartBtn.className = 'btn-add-to-cart';
+        addToCartBtn.setAttribute('aria-label', 'Add to Cart');
+        addToCartBtn.dataset.productId = product.Product_ID;
+        addToCartBtn.innerHTML = '<span class="material-symbols-outlined">shopping_bag</span>';
+
+        const img = document.createElement('img');
+        img.className = 'product-image';
+        // Use product.Product_Image if you added the DB column:
+        const num = String(parseInt(String(product.Product_ID).replace(/\D/g, ''), 10)).padStart(2, '0');
+        img.src = `/BAGus/img/product/bag${num}.jpg`;
+        img.alt = product.Product_Name;
+        img.onerror = () => { img.src = '/BAGus/img/bag.jpg'; }; // fallback
+
+        card.append(img,name, category, description, price, stock, addToCartBtn);
         productGrid.appendChild(card);
     });
 }
