@@ -7,8 +7,10 @@
     <link rel="stylesheet" href="client/css/client_global_style.css">
     <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cart.css">
     <script src="index.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="cart.js" defer></script>
     <title>BAGus</title>
 </head>
 <!-- Main Content of Dashboard -->
@@ -27,9 +29,11 @@
                 <img class="nav-logo" src="img/brand_name.jpg" alt="BAGus Logo">
             </a>
             <div class="nav-right">
-                <button class="nav-icon-btn" aria-label="Shopping Bag">
+                <button class="nav-icon-btn" id="cartBtn" aria-label="Shopping Bag">
                     <span class="material-symbols-outlined">shopping_bag</span>
                 </button>
+
+                <!-- Login-->       
                 <button class="nav-icon-btn" aria-label="Account" onclick="document.getElementById('loginForm').style.display='block'" style="width:auto;">
                     <span class="material-symbols-outlined">person</span>
                 </button>
@@ -132,6 +136,43 @@
             </div>
         </div>
     </div>
+
+    <!-- Cart Drawer-->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+        <aside class="cart-drawer" id="cartDrawer" aria-label="Cart">
+            <div class="drawer-top">
+                <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="drawer-cart">
+                <h2 class="drawer-title" id="drawerTitle">My Cart</h2>
+                <p class="drawer-detail" id="drawerDetail">Show your wardrobe some love and browse our latest styles today.</p>
+            </div>
+
+            <nav class="drawer-links">
+                <a href="#" class="drawer-item">
+                    <div class="drawer-item-img" id="loadCart"></div>
+                    <p class="drawer-item-desc">View your order history and track your delivery progress</p>
+                </a>
+                <a href="#" class="drawer-item">
+                    <div class="drawer-item-title">
+                        <span class="material-symbols-outlined">person</span>
+                        <span>Profile</span>
+                    </div>
+                    <p class="drawer-item-desc">Manage your personal information and account details</p>
+                </a>
+                <a href="#" class="drawer-item">
+                    <div class="drawer-item-title">
+                        <span class="material-symbols-outlined">location_on</span>
+                        <span>Saved Addresses</span>
+                    </div>
+                    <p class="drawer-item-desc">Manage your delivery addresses for a convenient checkout</p>
+                </a>
+            </nav>
+        </aside>
 
 </body>
 </html>
