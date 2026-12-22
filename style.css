@@ -75,6 +75,17 @@ button:active {
     border: 2px solid #212427;
 }
 
+.btn-invert2 {
+    --btn-bg-color: #f1f1f1;
+    --btn-text-color: #212427;
+    border: 2px solid #212427;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 12px;
+    cursor: pointer;
+}
+
 /* Default size for navbar & cart icons (overrides Google's 24px default) */
 .material-symbols-outlined {
     font-size: 28px;
