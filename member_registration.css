@@ -1,74 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #ffffff;
-    color: #1f1213;
-    min-height: 100vh;
-}
-
-/* Fallback Top Navbar styling in case client_global_style.css differs */
-.site-header {
-    width: 100%;
-    background-color: #210709;
-    color: #f8f1e5;
-}
-
-.navbar {
-    max-width: 1360px;
-    margin: 0 auto;
-    height: 64px;
-    padding: 0 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.nav-left,
-.nav-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-width: 80px;
-}
-
-.nav-right {
-    justify-content: flex-end;
-}
-
-.nav-icon-btn {
-    background: transparent;
-    border: none;
-    color: #f8f1e5;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-}
-
-.nav-icon-btn:hover {
-    opacity: 0.8;
-}
-
-.nav-logo {
-    height: 28px;
-    width: auto;
-    display: block;
-    object-fit: contain;
-}
-
-/* Main Centered Layout */
 .register-container {
-    max-width: 660px;
-    margin: 0 auto;
-    padding: 56px 24px 72px;
+    max-width: 780px;
+    margin: 48px auto 80px;
+    padding: 0 24px;
+    color: #2b1d1a;
 }
 
 .register-header {
@@ -77,26 +11,34 @@ body {
 }
 
 .register-header h1 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: #1f1213;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: #3b1c1e;
     margin-bottom: 10px;
+    letter-spacing: 0.02em;
 }
 
 .register-header p {
-    font-size: 0.78rem;
-    line-height: 1.6;
-    letter-spacing: 0.03em;
-    color: #4a4a4a;
+    font-size: 0.92rem;
+    color: #6b5b58;
+    line-height: 1.5;
 }
 
-/* 2-Column Form Grid */
+.form-error-banner {
+    background-color: #fdecea;
+    border: 1px solid #f5c2c0;
+    color: #8a1c1c;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
 .form-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 32px;
-    row-gap: 22px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 24px;
 }
 
 .form-group {
@@ -104,15 +46,10 @@ body {
     flex-direction: column;
 }
 
-.form-group.full-width {
-    grid-column: 1 / -1;
-}
-
 .form-group label {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    letter-spacing: 0.03em;
-    color: #212427;
+    color: #3b1c1e;
     margin-bottom: 6px;
 }
 
@@ -120,171 +57,134 @@ body {
 .form-group select,
 .form-group textarea {
     width: 100%;
-    height: 40px;
-    padding: 8px 12px;
-    border: 1px solid #8c8c8c;
+    padding: 11px 13px;
+    border: 1px solid #d4c9c7;
     border-radius: 4px;
-    background-color: #ffffff;
+    font-size: 0.95rem;
     font-family: inherit;
-    font-size: 0.85rem;
-    color: #1f1213;
+    color: #2b1d1a;
+    background-color: #ffffff;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.form-group textarea {
-    height: auto;
-    min-height: 68px;
-    resize: vertical;
+    box-sizing: border-box;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: #210709;
-    box-shadow: 0 0 0 2px rgba(33, 7, 9, 0.12);
+    border-color: #7a2127;
+    box-shadow: 0 0 0 2px rgba(122, 33, 39, 0.12);
 }
 
-/* Live Password Validation Box (appears when typing/focusing password) */
 #message {
     display: none;
     margin-top: 8px;
     padding: 10px 12px;
-    background-color: #fafafa;
-    border: 1px solid #e0e0e0;
+    background-color: #faf7f6;
+    border: 1px solid #e6dcd9;
     border-radius: 4px;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
 }
 
 #message small {
     display: block;
     font-weight: 600;
     margin-bottom: 4px;
-    color: #333;
+    color: #3b1c1e;
 }
 
 #message ul {
     list-style: none;
-    padding-left: 16px;
+    padding-left: 0;
+    margin: 0;
 }
 
 #message li {
-    position: relative;
-    padding: 1px 0;
+    padding: 2px 0;
 }
 
-.valid {
-    color: #15803d;
+#message li.invalid {
+    color: #9e3b3b;
 }
 
-.valid::before {
-    position: absolute;
-    left: -15px;
-    content: "\2714";
+#message li.invalid::before {
+    content: "✕ ";
 }
 
-.invalid {
-    color: #b91c1c;
+#message li.valid {
+    color: #2e7d32;
 }
 
-.invalid::before {
-    position: absolute;
-    left: -15px;
-    content: "\2716";
+#message li.valid::before {
+    content: "✓ ";
 }
 
 #matchMessage {
-    font-size: 0.75rem;
+    margin-top: 6px;
+    font-size: 0.8rem;
     font-weight: 500;
-    margin-top: 5px;
-    min-height: 16px;
 }
 
-/* Centered Primary Action Button */
 .form-actions {
-    display: flex;
-    justify-content: center;
     margin-top: 32px;
+    text-align: center;
 }
 
 .btn-submit {
-    width: 240px;
-    height: 44px;
-    background-color: #210709;
+    width: 100%;
+    max-width: 360px;
+    padding: 14px 24px;
+    background-color: #7a2127;
     color: #ffffff;
     border: none;
     border-radius: 4px;
-    font-family: inherit;
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.08em;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
 .btn-submit:hover {
-    background-color: #5c2025;
+    background-color: #5c171c;
 }
 
-/* Marketing Checkbox */
 .marketing-optin {
+    margin-top: 20px;
     display: flex;
     justify-content: center;
-    margin-top: 18px;
 }
 
 .checkbox-label {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    max-width: 340px;
-    font-size: 0.73rem;
-    line-height: 1.45;
-    color: #333;
+    max-width: 520px;
+    font-size: 0.85rem;
+    color: #5c4d4a;
     cursor: pointer;
 }
 
 .checkbox-label input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
-    margin-top: 2px;
-    accent-color: #210709;
-    cursor: pointer;
-    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: #7a2127;
 }
 
-.checkbox-label a {
-    color: #1f1213;
-    text-decoration: underline;
-}
-
-/* Login link at bottom */
-.login-redirect {
-    text-align: center;
-    margin-top: 24px;
-    font-size: 0.8rem;
-    color: #555;
-}
-
+.checkbox-label a,
 .login-redirect a {
-    color: #210709;
-    font-weight: 600;
+    color: #7a2127;
     text-decoration: underline;
 }
 
-/* Stack to 1 column on mobile */
-@media (max-width: 600px) {
-    .navbar {
-        padding: 0 16px;
-    }
+.login-redirect {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #5c4d4a;
+}
 
+@media (max-width: 680px) {
     .form-grid {
         grid-template-columns: 1fr;
-        row-gap: 16px;
-    }
-
-    .btn-submit {
-        width: 100%;
     }
 }
