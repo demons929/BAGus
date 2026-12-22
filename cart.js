@@ -29,7 +29,7 @@ async function loadCart() {
     const product = document.getElementById('productName');
 
     try {
-        const res = await fetch('/BAGus/client/php/products.php');
+        const res = await fetch('client/php/products.php');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const user = await res.json();
 
