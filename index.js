@@ -244,18 +244,18 @@ function renderProducts(products) {
 
         const img = document.createElement('img');
         img.className = 'product-image';
-        // Use product.Product_Image if you added the DB column:
+        // Use product.Product_Image when the DB column exists:
         const num = String(parseInt(String(product.Product_ID).replace(/\D/g, ''), 10)).padStart(2, '0');
         img.src = `img/product/bag${num}.jpg`;
         img.alt = product.Product_Name;
-        img.onerror = () => { img.src = 'img/bag.jpg'; }; // fallback
+        img.onerror = () => { img.src = '../img/bag.jpg'; }; // fallback
 
         card.append(img, name, category, description, price, stock, addToCartBtn);
         productGrid.appendChild(card);
     });
 }
 
-// Fetch live data from your MySQL backend
+// Fetch live data from MySQL backend
 async function loadProducts() {
     // encodeURIComponent is required for categories containing "&" (e.g. "Crossbody & Slings")
     const url = `client/php/products.php?category=${encodeURIComponent(selectedCategory)}&sort=${priceOrder}`;
