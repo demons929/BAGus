@@ -1,153 +1,176 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
-    <link rel="stylesheet" href="../../client/css/client_global_style.css">
-    <link rel="stylesheet" href="../../client/css/client_layout.css?v=2">
-    <link rel="stylesheet" href="../../index.css">
-    <link rel="stylesheet" href="../../style.css">
-    <script src="../js/index.js" defer></script>
-    <script src="../js/script.js" defer></script>
-    <title>BAGus</title>
+    <link rel="stylesheet" href="../css/client_components.css">
+    <link rel="stylesheet" href="../css/client_dashboard.css">
+    <link rel="stylesheet" href="../css/client_global_style.css">
+    <link rel="stylesheet" href="../css/client_layout.css">
+    <link rel="stylesheet" href="../css/client_orders.css">
+    <link rel="stylesheet" href="../css/client_products.css">
+    <title>BAGUS - Checkout</title>
 </head>
-<!-- Main Content of Dashboard -->
+
 <body>
-    <!-- Header section -->
-    <header class="site-header">
-        <!-- Top Main Bar -->
-        <div class="navbar">
-            <div class="nav-left search-box">
-                <button type="button" class="nav-icon-btn search-toggle" aria-label="Search">
-                    <span class="material-symbols-outlined">search</span>
-                </button>
-                <input type="search" class="search-input" placeholder="Search">
-            </div>
-            <a href="../../index.html">
-                <img class="nav-logo" src="../../img/brand_name.jpg" alt="BAGus Logo">
-            </a>
-            <div class="nav-right">
-                <button class="nav-icon-btn" aria-label="Shopping Bag">
-                    <span class="material-symbols-outlined">shopping_bag</span>
-                </button>
-                <button class="nav-icon-btn" id="profileBtn" aria-label="Account">
-                    <span class="material-symbols-outlined">person</span>
-                </button>
-            </div>
-        </div>
-    </header>
 
-    <header class="promo-bar">
-        <p>Up to 50% off. Free</p>
-        <button class="promo-close" aria-label="Dismiss">
-            <span class="material-symbols-outlined">close</span>
-        </button>
-    </header>
+    <main class="checkout-container">
 
-    <main class="layout">
-        <!-- Hero carousel ads which can slide -->
-        <section class="hero-carousel" aria-label="Featured Collections">
-            <div class="hero-track" id="heroTrack">
-                <!-- Slide 1 -->
-                <div class="hero-slide">
-                    <h1 class="hero-heading">Define Your<br>Presence</h1>
-                    <img src="../../img/logo.jpg" class="hero-heading" width="100">
-                </div>
-                <!-- Slide 2 -->
-                <div class="hero-slide">
-                    <img src="../../img/ad/ad1.jpg" class="hero-pics">
-                </div>
-                <!-- Slide 3 -->
-                <div class="hero-slide">
-                    <img src="../../img/ad/ad2.jpg" class="hero-pics">
-                </div>
-                <!-- Slide 4 -->
-                <div class="hero-slide">
-                    <img src="../../img/ad/ad3.jpg" class="hero-pics">
-                </div>
-                <!-- Slide 5 -->
-                <div class="hero-slide">
-                    <img src="../../img/ad/ad4.jpg" class="hero-pics">
-                </div>
+        <!-- Close Button -->
+        <button type="button" class="close-btn">&times;</button>
+
+        <!-- Checkout Details -->
+        <section class="checkout-details">
+
+            <h1>Checkout</h1>
+
+            <div class="product-section">
+
+                <table class="product-table">
+
+                    <thead>
+                        <tr>
+                            <th>PRODUCT</th>
+                            <th>PRICE</th>
+                            <th>QTY</th>
+                            <th>SUBTOTAL</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="order-items"></tbody>
+
+                </table>
+
             </div>
-            <div class="hero-dots" role="tablist" aria-label="Slide controls">
-                <button class="hero-dot active" data-index="0" aria-label="Slide 1"></button>
-                <button class="hero-dot" data-index="1" aria-label="Slide 2"></button>
-                <button class="hero-dot" data-index="2" aria-label="Slide 3"></button>
-                <button class="hero-dot" data-index="3" aria-label="Slide 4"></button>
-                <button class="hero-dot" data-index="4" aria-label="Slide 5"></button>
-            </div>
+
+
+            <!-- Delivery Method -->
+            <section class="delivery-section">
+
+                <h2>Delivery Method</h2>
+
+                <!-- Delivery Address -->
+                <div class="delivery-address">
+
+                    <span class="location-icon">⊙</span>
+
+                    <p>
+                        Address 1: Lorong Petaling SPX,
+                        Sibu, Sarawak
+                    </p>
+
+                    <a href="#" class="change-address">Change</a>
+
+                </div>
+
+
+                <!-- Delivery Options -->
+                <div class="delivery-options">
+
+                    <!-- Standard Delivery -->
+                    <label class="delivery-option">
+
+                        <input type="radio"
+                               name="delivery"
+                               value="standard"
+                               checked>
+
+                        <span class="delivery-icon">🚚</span>
+
+                        <div class="delivery-info">
+                            <h3>Standard Delivery</h3>
+                            <p>7-14 days delivery period*</p>
+                            <span class="free-label">FREE</span>
+                        </div>
+
+                    </label>
+
+
+                    <!-- Express Delivery -->
+                    <label class="delivery-option">
+
+                        <input type="radio"
+                               name="delivery"
+                               value="express">
+
+                        <span class="delivery-icon">🚚</span>
+
+                        <div class="delivery-info">
+                            <h3>Express Delivery</h3>
+                            <p>2-3 days delivery period*</p>
+                            <p>Extra charge may apply*</p>
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <!-- Return Policy -->
+                <div class="return-policy">
+
+                    <p>
+                        ⓘ Return available within 30 days of order
+                    </p>
+
+                    <a href="#">Learn More</a>
+
+                </div>
+
+            </section>
+
         </section>
 
-        <!-- Sort -->
-        <section>
-            <div class="toolbar">
-                <div class="dropdown">
-                    <button class="btn" id="categoryBtn" type="button">
-                        <span class="material-icons" id="categoryIcon">category</span>
-                        <span id="categoryLabel">Category: All</span>
-                        <span class="material-icons">expand_more</span>
-                    </button>
-                    <ul class="dropdown-menu" id="categoryMenu"></ul>
-                </div>
 
-                    <button class="btn" id="priceSortBtn" type="button">
-                    <span class="material-icons" id="priceSortIcon">arrow_upward</span>
-                    <span id="priceSortLabel">Price: Low to High</span>
-                    </button>
+        <!-- Order Summary -->
+        <aside class="order-summary">
+
+            <h2>ORDER SUMMARY</h2>
+
+            <div class="summary-item">
+                <span>SUBTOTAL</span>
+                <span>RM159.90</span>
             </div>
 
-            <div class="product-grid" id="productGrid"></div>
+            <div class="summary-item">
+                <span>DELIVERY</span>
+                <span>FREE</span>
+            </div>
 
-        </section>
+            <hr>
+
+            <div class="summary-total">
+                <h3>TOTAL</h3>
+                <span>RM159.90</span>
+            </div>
+
+
+            <!-- Payment Methods -->
+            <section class="payment-section">
+
+                <h3>Pay via:</h3>
+
+                <button type="button" class="payment-button">
+                    <span class="google-icon">G</span>
+                    Google Pay
+                </button>
+
+                <button type="button" class="payment-button">
+                    <span class="apple-icon"></span>
+                    Apple Pay
+                </button>
+
+                <button type="button" class="payment-button">
+                    <span class="card-icon">▤</span>
+                    Credit/Debit Card
+                </button>
+
+            </section>
+
+        </aside>
+
     </main>
 
-    <div class="drawer-overlay" id="drawerOverlay"></div>
-
-    <aside class="profile-drawer" id="profileDrawer" aria-label="Account Menu">
-        <div class="drawer-top">
-            <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">
-                <span class="material-symbols-outlined">close</span>
-            </button>
-        </div>
-
-        <div class="drawer-user">
-            <h2 class="drawer-user-name" id="drawerUserName">Guest</h2>
-            <p class="drawer-user-detail" id="drawerUserEmail">Loading...</p>
-            <p class="drawer-user-detail" id="drawerUserPhone"></p>
-        </div>
-
-        <nav class="drawer-links">
-            <a href="#" class="drawer-item">
-                <div class="drawer-item-title">
-                    <span class="material-symbols-outlined">inventory_2</span>
-                    <span>My Orders</span>
-                </div>
-                <p class="drawer-item-desc">View your order history and track your delivery progress</p>
-            </a>
-            <a href="#" class="drawer-item">
-                <div class="drawer-item-title">
-                    <span class="material-symbols-outlined">person</span>
-                    <span>Profile</span>
-                </div>
-                <p class="drawer-item-desc">Manage your personal information and account details</p>
-            </a>
-            <a href="#" class="drawer-item">
-                <div class="drawer-item-title">
-                    <span class="material-symbols-outlined">location_on</span>
-                    <span>Saved Addresses</span>
-                </div>
-                <p class="drawer-item-desc">Manage your delivery addresses for a convenient checkout</p>
-            </a>
-        </nav>
-
-        <a href="../../index.html" class="drawer-logout">
-            <span class="material-symbols-outlined">logout</span>
-            <span>Log Out</span>
-        </a>
-    </aside>
-
-    
 </body>
 </html>
