@@ -1,144 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-       <meta charset = "UTF-8">
-       <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
-
-       <title> Bagus - Member Registration</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="client/css/client_global_style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="member_registration.css">
+    <script src="script.js" defer></script>
+    <script src="register.js" defer></script>
+    <title>BAGus - Create an Account</title>
 </head>
-
 <body>
+    <!-- Header section matching index.html -->
+    <header class="site-header">
+        <div class="navbar">
+            <div class="nav-left search-box">
+                <button type="button" class="nav-icon-btn search-toggle" aria-label="Search">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+                <input type="search" class="search-input" placeholder="Search">
+            </div>
+            <a href="index.html">
+                <img class="nav-logo" src="img/brand_name.jpg" alt="BAGus Logo">
+            </a>
+            <div class="nav-right">
+                <button type="button" class="nav-icon-btn" aria-label="Shopping Bag" onclick="window.location.href='index.html'">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                </button>
+                <button type="button" class="nav-icon-btn" aria-label="Account" onclick="window.location.href='index.html'">
+                    <span class="material-symbols-outlined">person</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-       <h1>Bagus</h1>
-       <h2>Member Registration</h2>
+    <main class="register-container">
+        <div class="register-header">
+            <h1>Create an Account</h1>
+            <p>Unlock 10% off* and receive the latest style updates.<br>*Valid on your first purchase</p>
+        </div>
 
-       <p> Please fill the information below to register.</p>
-</body>
+        <!-- Inline feedback message (shown if server returns a validation error) -->
+        <div id="formErrorBanner" class="form-error-banner" hidden></div>
 
-    <form id = "RegistrationForm"
-          action = "register.php"
-          method = "POST">
-        
-        <!--Username-->
-        <label for = "username"> Username:</label><br>
-        <input
-             type = "text"
-             id = "username"
-             name = "username"
-             maxlength = "50"
-             required>
-        <br><br>
+        <form id="RegistrationForm" action="client/php/register.php" method="POST">
+            <div class="form-grid">
+                <!-- Row 1: Username & Email -->
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" maxlength="50" required>
+                </div>
 
-        <!--Email-->
-        <label for = "email"> Email:</label><br>
-        <input
-             type = "email"
-             id = "email"
-             name = "email"
-             maxlength = "100"
-             required>
-        <br><br>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" maxlength="100" required>
+                </div>
 
-        <!--Password-->
-        <label for = "password"> Password:</label><br>
-        <input
-             type = "password"
-             id = "password"
-             name = "password"
-             minlength="6"
-             maxlength = "8"
-             pattern= "(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{6,8}"
-             title= "Password must contain 6-8 characters, at least one uppercase letter, one number, one special character and no spaces."
-             required>
-        <br>
-        <small>
-          Password must contain 6-7 characters including:
-          <ul>
-               <li>At least one uppercase letter</li>
-               <li>At least one number</li>
-               <li>At least one special character</li>
-               <li>No spaces</li>
-          </ul>
-        </small>
+                <!-- Row 2: First Name & Last Name -->
+                <div class="form-group">
+                    <label for="fname">First Name</label>
+                    <input type="text" id="fname" name="fname" pattern="[A-Za-z\s]+" title="First name must contain letters only." maxlength="50" required>
+                </div>
 
-          <!-- Comfirm Password-->
-          <label for = "comfirm_password"> Comfirm Password: </label><br>
-          <input type = "password"
-               id = "comfirm_password"
-               name = "comfirm_password"
-               minlength= "6"
-               maxlength= "8"
-               requried>
-          <br><br>
+                <div class="form-group">
+                    <label for="lname">Last Name</label>
+                    <input type="text" id="lname" name="lname" pattern="[A-Za-z\s]+" title="Last name must contain letters only." maxlength="50" required>
+                </div>
 
-          <h3>Personal Information</h3>
+                <!-- Row 3: Date of Birth & Gender -->
+                <div class="form-group">
+                    <label for="dob">Date of Birth (DD/MM/YYYY)</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
 
-               <!-- First Name-->
-              <label for = "fname"> First Name:</label><br>
-              <input type = "text"
-                     id = "fname"
-                     name = "fname"
-                     pattern = "[A-Za-a]+" 
-                     title = "First name must contain alphabets only."
-                     maxlength = "50"
-                     required>
-              <br><br>
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
 
+                <!-- Row 4: Password & Confirm Password -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        minlength="6"
+                        maxlength="8"
+                        pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{6,8}"
+                        title="Password must contain 6-8 characters, at least one uppercase letter, one number, one special character and no spaces."
+                        required>
+                    <div id="message">
+                        <small>Password must contain 6-8 characters:</small>
+                        <ul>
+                            <li id="capital" class="invalid">One uppercase letter</li>
+                            <li id="number" class="invalid">One number</li>
+                            <li id="length" class="invalid">6–8 characters</li>
+                            <li id="special" class="invalid">One special character</li>
+                            <li id="nospace" class="invalid">No spaces</li>
+                        </ul>
+                    </div>
+                </div>
 
-               <!-- Last Name-->
-              <label for = "lname"> Last Name:</label><br>
-              <input type = "text"
-                     id = "lname"
-                     name = "lname"
-                     pattern = "[A-Za-a]+" 
-                     title = "Last namr must contain alphabets only."
-                     maxlength = "50"
-                     required>
-              <br><br>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        minlength="6"
+                        maxlength="8"
+                        required>
+                    <small id="matchMessage"></small>
+                </div>
 
-              <!--Date of Birth-->
-              <label for ="dob"> Date of Birth:</label><br>
-              <input
-                    type = "date"
-                    id = "dob"
-                    name = "dob"
-                    required>
-               <br><br>
+                <!-- Row 5: Phone Number & Address -->
+                <div class="form-group">
+                    <label for="phone">Phone Number (Optional)</label>
+                    <input type="tel" id="phone" name="phone" maxlength="15" placeholder="e.g. 012-3456789">
+                </div>
 
-               <!--Gender-->
-               <label for = "gender"> Gender:</label><br>
-               <select id = "gender" name = "gender"
-               required>
-                    <option value = ""> Select Gender</option>
-                    <option value = "Male"> Male</option>
-                    <option valie = "Female"> Female</option>
-               </select>
-               <br><br>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="2" maxlength="255" required></textarea>
+                </div>
+            </div>
 
-               <!--Address-->
-              <label for ="address"> Address:</label><br>
-              <textarea
-                    id = "address"
-                    name = "address"
-                    rows ="3"
-                    cols = "40"
-                    maxlength = "255"
-                    required>
-               </textarea>
-               <br><br>
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="btn-invert">CREATE AN ACCOUNT</button>
+            </div>
 
-               <!-- Submit Buttons-->
-              <button type ="submit"> Register </button>
-              <button type ="reset"> Clear </button>
+            <!-- Marketing Opt-in Checkbox -->
+            <div class="marketing-optin">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="marketing_optin" value="1">
+                    <span>Tick this box to get <strong>10% off*</strong> when you subscribe to <a href="#">our marketing communications</a>.</span>
+                </label>
+            </div>
 
-       </form>
-
-       <p>
-       Already have an account?
-       <a href ="login.html"> Login </a>
-       </p>
+            <p class="login-redirect">
+                Already have an account? <a href="index.html">Sign In</a>
+            </p>
+        </form>
+    </main>
 </body>
 </html>
-
-<!-- Suggest need to do Javascript-->

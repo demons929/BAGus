@@ -504,3 +504,9 @@ input[type=text], input[type=password] {
   from {opacity: 0;}
   to {opacity:1 ;}
 }
+
+hr {
+  border: 0;
+  border-top: 2px solid #ccc;
+  margin: 1em 0;
+}

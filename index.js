@@ -246,7 +246,7 @@ function renderProducts(products) {
         img.className = 'product-image';
         // Use product.Product_Image when the DB column exists:
         const num = String(parseInt(String(product.Product_ID).replace(/\D/g, ''), 10)).padStart(2, '0');
-        img.src = `/BAGus/img/product/bag${num}.jpg`;
+        img.src = `img/product/bag${num}.jpg`;
         img.alt = product.Product_Name;
         img.onerror = () => { img.src = '../img/bag.jpg'; }; // fallback
 
