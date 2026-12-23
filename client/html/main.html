@@ -172,5 +172,44 @@
 
     </main>
 
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <aside class="profile-drawer" id="profileDrawer" aria-label="Account Menu">
+        <div class="drawer-top">
+            <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="drawer-user">
+            <h2 class="drawer-user-name" id="drawerUserName">Guest</h2>
+            <p class="drawer-user-detail" id="drawerUserEmail">Loading...</p>
+            <p class="drawer-user-detail" id="drawerUserPhone"></p>
+        </div>
+
+        <nav class="drawer-links">
+            <a href="#" class="drawer-item">
+                <div class="drawer-item-title">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span>My Orders</span>
+                </div>
+                <p class="drawer-item-desc">View your order history and track your delivery progress</p>
+            </a>
+            <a href="profile.html" class="drawer-item">
+                <div class="drawer-item-title">
+                    <span class="material-symbols-outlined">person</span>
+                    <span>Profile</span>
+                </div>
+                <p class="drawer-item-desc">Manage your personal information and account details</p>
+            </a>
+        </nav>
+
+        <a href="../php/logout.php" class="drawer-logout">
+            <span class="material-symbols-outlined">logout</span>
+            <span>Log Out</span>
+        </a>
+    </aside>
+
+    
 </body>
 </html>

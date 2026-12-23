@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link rel="stylesheet" href="../../client/css/client_global_style.css">
+    <link rel="stylesheet" href="../../client/css/client_layout.css?v=12">
+    <link rel="stylesheet" href="../../index.css">
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../js/index.js" defer></script>
+    <script src="../js/script.js" defer></script>
+    <title>Profile | BAGus</title>
+</head>
+<body>
+    <!-- Header section -->
+    <header class="site-header">
+        <div class="navbar">
+            <div class="nav-left search-box">
+                <button type="button" class="nav-icon-btn search-toggle" aria-label="Search">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+                <input type="search" class="search-input" placeholder="Search">
+            </div>
+            <a href="main.html">
+                <img class="nav-logo" src="../../img/brand_name.jpg" alt="BAGus Logo">
+            </a>
+            <div class="nav-right">
+                <button class="nav-icon-btn" aria-label="Shopping Bag">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                </button>
+                <button class="nav-icon-btn" id="profileBtn" aria-label="Account">
+                    <span class="material-symbols-outlined">person</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-page">
+        <a href="main.html" class="profile-back">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Back to Shop</span>
+        </a>
+
+        <div class="profile-heading">
+            <h1>Profile</h1>
+            <p>Manage personal information and account details.</p>
+        </div>
+
+        <section class="profile-card" aria-label="Profile details">
+            <div class="profile-header">
+                <div class="profile-avatar-wrap">
+                    <div class="profile-avatar" id="profileAvatar" aria-hidden="true">
+                        <span class="material-symbols-outlined" style="font-size: 40px;">person</span>
+                    </div>
+                </div>
+                <div class="profile-identity">
+                    <h2 id="profileDisplayName">Member Account</h2>
+                    <p id="profileDisplayMeta">Loading account details...</p>
+                </div>
+            </div>
+
+            <form id="profileForm">
+                <div class="profile-grid">
+                    <div class="profile-field">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="first_name" placeholder="First name">
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="last_name" placeholder="Last name">
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Username" required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" inputmode="numeric" pattern="[0-9]{3}-[0-9]{7,8}" maxlength="12" placeholder="012-3456789" title="Format: XXX-XXXXXXX (or XXX-XXXXXXXX)">
+                    </div>
+
+                    <div class="profile-field full-width">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="" disabled>Select gender</option>
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob">
+                    </div>
+
+                    <div class="profile-field full-width">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" placeholder="Delivery address"></textarea>
+                    </div>
+                </div>
+
+                <div class="profile-status" id="profileStatus" role="status" aria-live="polite"></div>
+
+                <div class="profile-actions">
+                    <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Account slide-out drawer -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <aside class="profile-drawer" id="profileDrawer" aria-label="Account Menu">
+        <div class="drawer-top">
+            <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="drawer-user">
+            <h2 class="drawer-user-name" id="drawerUserName">Guest</h2>
+            <p class="drawer-user-detail" id="drawerUserEmail">Loading...</p>
+            <p class="drawer-user-detail" id="drawerUserPhone"></p>
+        </div>
+
+        <nav class="drawer-links">
+            <a href="#" class="drawer-item">
+                <div class="drawer-item-title">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span>My Orders</span>
+                </div>
+                <p class="drawer-item-desc">View order history and track delivery progress</p>
+            </a>
+            <a href="profile.html" class="drawer-item">
+                <div class="drawer-item-title">
+                    <span class="material-symbols-outlined">person</span>
+                    <span>Profile</span>
+                </div>
+                <p class="drawer-item-desc">Manage personal information and account details</p>
+            </a>
+            <a href="#" class="drawer-item">
+                <div class="drawer-item-title">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Saved Addresses</span>
+                </div>
+                <p class="drawer-item-desc">Manage delivery addresses for checkout</p>
+            </a>
+        </nav>
+
+        <a href="../../index.html" class="drawer-logout">
+            <span class="material-symbols-outlined">logout</span>
+            <span>Log Out</span>
+        </a>
+    </aside>
+
+    <script>
+        (function initProfilePage() {
+            const form = document.getElementById('profileForm');
+            const statusEl = document.getElementById('profileStatus');
+            const saveBtn = document.getElementById('saveProfileBtn');
+            const dobInput = document.getElementById('dob');
+            let savedUser = null;
+
+            // Disallow future dates in the date picker using local date
+            if (dobInput) {
+                const now = new Date();
+                const yyyy = now.getFullYear();
+                const mm = String(now.getMonth() + 1).padStart(2, '0');
+                const dd = String(now.getDate()).padStart(2, '0');
+                dobInput.max = `${yyyy}-${mm}-${dd}`;
+            }
+
+            // Strip non-digits and auto-format phone number as XXX-XXXXXXX (up to 8 trailing digits)
+            const phoneInput = document.getElementById('phone');
+            if (phoneInput) {
+                phoneInput.addEventListener('input', () => {
+                    const digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+                    phoneInput.value = digits.length > 3
+                        ? `${digits.slice(0, 3)}-${digits.slice(3)}`
+                        : digits;
+                });
+            }
+
+            function setStatus(message, type) {
+                statusEl.textContent = message;
+                statusEl.className = `profile-status ${type}`;
+            }
+
+            function clearStatus() {
+                statusEl.textContent = '';
+                statusEl.className = 'profile-status';
+            }
+
+            function setGenderValue(selectEl, rawValue) {
+                if (!rawValue) {
+                    selectEl.value = '';
+                    return;
+                }
+                const normalized = rawValue.trim().toLowerCase();
+                for (const opt of selectEl.options) {
+                    if (opt.value.toLowerCase() === normalized) {
+                        selectEl.value = opt.value;
+                        return;
+                    }
+                }
+                // Match single-letter gender codes if stored that way
+                if (normalized === 'f') { selectEl.value = 'Female'; return; }
+                if (normalized === 'm') { selectEl.value = 'Male'; return; }
+                selectEl.value = '';
+            }
+
+            function applyUserToUI(user) {
+                const first = user.Member_FName || '';
+                const last = user.Member_LName || '';
+                const fullName = [first, last].filter(Boolean).join(' ') || user.Username || 'Member';
+
+                document.getElementById('firstName').value = first;
+                document.getElementById('lastName').value = last;
+                document.getElementById('username').value = user.Username || '';
+                document.getElementById('phone').value = user.Phone_No || '';
+                document.getElementById('email').value = user.Email || '';
+                setGenderValue(document.getElementById('gender'), user.Gender || '');
+                document.getElementById('dob').value = user.DOB || '';
+                document.getElementById('address').value = user.Address || '';
+
+                document.getElementById('profileDisplayName').textContent = fullName;
+                document.getElementById('profileDisplayMeta').textContent =
+                    [user.Email, user.Phone_No].filter(Boolean).join(' • ') || 'Member Account';
+
+                const initials = [first[0], last[0]].filter(Boolean).join('').toUpperCase();
+                if (initials) {
+                    document.getElementById('profileAvatar').textContent = initials;
+                }
+
+                // Sync profile drawer text with latest data
+                const drawerName = document.getElementById('drawerUserName');
+                const drawerEmail = document.getElementById('drawerUserEmail');
+                const drawerPhone = document.getElementById('drawerUserPhone');
+                if (drawerName) drawerName.textContent = fullName;
+                if (drawerEmail) drawerEmail.textContent = user.Email || '';
+                if (drawerPhone) drawerPhone.textContent = user.Phone_No || 'No phone number';
+            }
+
+            async function loadProfileData() {
+                try {
+                    const res = await fetch('../php/profile.php');
+                    if (!res.ok) {
+                        document.getElementById('profileDisplayMeta').textContent = 'Sign in to load account details';
+                        return;
+                    }
+                    const user = await res.json();
+                    if (!user) return;
+                    savedUser = user;
+                    applyUserToUI(user);
+                } catch (err) {
+                    console.error('Could not load profile:', err);
+                    document.getElementById('profileDisplayMeta').textContent = 'Unable to load account details';
+                }
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                clearStatus();
+
+                const payload = {
+                    first_name: document.getElementById('firstName').value.trim(),
+                    last_name: document.getElementById('lastName').value.trim(),
+                    username: document.getElementById('username').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    gender: document.getElementById('gender').value,
+                    dob: document.getElementById('dob').value,
+                    address: document.getElementById('address').value.trim()
+                };
+
+                saveBtn.disabled = true;
+                saveBtn.textContent = 'Saving...';
+
+                try {
+                    const res = await fetch('../php/update_profile.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await res.json();
+
+                    if (!res.ok || !result.success) {
+                        setStatus(result.message || 'Failed to save changes.', 'error');
+                        return;
+                    }
+
+                    savedUser = result.user;
+                    applyUserToUI(result.user);
+                    setStatus('Profile changes saved.', 'success');
+                } catch (err) {
+                    console.error('Save error:', err);
+                    setStatus('Network error while saving profile.', 'error');
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = 'Save Changes';
+                }
+            });
+
+            loadProfileData();
+        })();
+    </script>
+</body>
+</html>
