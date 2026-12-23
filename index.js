@@ -2,6 +2,7 @@ let selectedCategory = 'All';
 let priceOrder = 'asc';
 let categoriesLoaded = false;
 
+/* Category icon*/
 const categoryIcons = {
     'All':                'category',
     'Backpacks':          'backpack',
@@ -11,6 +12,7 @@ const categoryIcons = {
     'Travel & Duffels':   'luggage'
 };
 
+/* id of hero and category preset */
 const categoryBtn   = document.getElementById('categoryBtn');
 const categoryIcon  = document.getElementById('categoryIcon');
 const categoryLabel = document.getElementById('categoryLabel');
@@ -25,6 +27,7 @@ const heroPrev      = document.getElementById('heroPrev');
 const heroNext      = document.getElementById('heroNext');
 const heroCarousel  = document.querySelector('.hero-carousel');
 
+/* Hero */
 let currentSlide = 0;
 const totalSlides = heroDots.length;
 let autoSlideTimer;
@@ -164,12 +167,9 @@ if (myInput && messageBox) {
     });
 }
 
-const loginBtn   = document.getElementById('loginBtn');
+const loginBtn = document.getElementById('loginBtn');
 
-loginBtn.addEventListener('toggle', () =>{
-    
-})
-
+/*Category Menu*/
 // Toggle category menu on click
 categoryBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -235,6 +235,7 @@ function renderProducts(products) {
         stock.className = 'product-stock';
         stock.textContent = `Stock: ${product.Stock_Quantity}`;
 
+        // Button link to cart
         const addToCartBtn = document.createElement('button');
         addToCartBtn.type = 'button';
         addToCartBtn.className = 'btn-add-to-cart';
@@ -242,19 +243,58 @@ function renderProducts(products) {
         addToCartBtn.dataset.productId = product.Product_ID;
         addToCartBtn.innerHTML = '<span class="material-symbols-outlined">shopping_bag</span>';
 
+        const inStock = Number(product.Stock_Quantity) > 0;
+        if(!inStock){
+            addToCartBtn.disabled = true;
+            addToCartBtn.title = 'Out of Stock';
+        }
+
+        addToCartBtn.addEventListener('click',async ()=>{
+            addToCartBtn.disabled = true;
+
+            const formData = new FormData();
+            formData.append('product_id', product.Product_ID);
+            formData.append('qty', 1);
+
+            try{
+                const res = await fetch('client/php/cart.php',{
+                    method: 'POST',
+                    body: formData 
+                });
+                const data = await res.json();
+
+                if(!res.ok || !data.success){
+                    alert(data.message || 'Could not add item to cart.');
+                    return;
+                }
+
+                if (typeof loadCart === 'function') await loadCart();
+                if(typeof openDrawer === 'function') openDrawer();
+            } catch (err) {
+                console.error('Add to cart failed:', err);
+                alert('Unable to add item right now.');
+            }finally{
+                if (inStock) addToCartBtn.disabled = false;
+            }
+        });
+
         const img = document.createElement('img');
         img.className = 'product-image';
         // Use product.Product_Image when the DB column exists:
         const num = String(parseInt(String(product.Product_ID).replace(/\D/g, ''), 10)).padStart(2, '0');
         img.src = `img/product/bag${num}.jpg`;
         img.alt = product.Product_Name;
-        img.onerror = () => { img.src = '../img/bag.jpg'; }; // fallback
+        img.onerror = () => { 
+            img.onerror = null;
+            img.src = 'img/bag.jpg'; }; // fallback
 
         card.append(img, name, category, description, price, stock, addToCartBtn);
         productGrid.appendChild(card);
     });
 }
 
+/* Products fetch */
+// CAn be used in the cart
 // Fetch live data from MySQL backend
 async function loadProducts() {
     // encodeURIComponent is required for categories containing "&" (e.g. "Crossbody & Slings")

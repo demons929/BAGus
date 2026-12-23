@@ -24,32 +24,24 @@ if (cartBtn && cartDrawer && drawerOverlay) {
 
 // Fetch dummy product from MySQL
 async function loadCart() {
-    const productName = document.getElementById('productName');
-    const productDesc = document.getElementById('productDesc');
-    const product = document.getElementById('productName');
+    const container = document.getElementById('loadCart');
+    const detailEl = document.getElementById('drawerDetail');
+    if (!container) return;
 
     try {
-        const res = await fetch('client/php/products.php');
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const user = await res.json();
-
-        if (!user) {
-            nameEl.textContent = 'Guest';
-            emailEl.textContent = 'Not signed in';
-            phoneEl.textContent = '';
+        const res = await fetch('client/php/cart.php');
+        const data = await res.json();
+        if (!data.items || data.items.length === 0) {
+            container.innerHTML = '<p>Your cart is empty.</p>';
             return;
         }
-
-        const fullName = [user.Member_FName, user.Member_LName].filter(Boolean).join(' ');
-        nameEl.textContent = fullName || user.Username || 'Guest';
-        emailEl.textContent = user.Email || '';
-        phoneEl.textContent = user.Phone_No || 'No phone number';
+        if (detailEl) detailEl.textContent = 'Total: RM ${data.total.toFixed(2)}';
+        container.innerHTML = data.items.map(item =>
+            '<div class="cart-row"><span>${item.name} ${item.qty}</span><span>RM ${item.subtotal.toFixed(2)}</span></div>'            
+        ).join('');
     } catch (err) {
-        console.error('Failed to load profile:', err);
-        nameEl.textContent = 'Guest';
-        emailEl.textContent = 'Unable to load profile';
-        phoneEl.textContent = '';
+        console.error('Failed to load cart:', err);
     }
 }
 
-loadProfile();
+loadCart();
