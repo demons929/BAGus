@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,11 +9,11 @@
     <link rel="stylesheet" href="../../client/css/client_layout.css?v=2">
     <link rel="stylesheet" href="../../index.css">
     <link rel="stylesheet" href="../../style.css">
-    <script src="../js/index.js" defer></script>
+    <script src="../js/main.js" defer></script>
     <script src="../js/script.js" defer></script>
     <title>BAGus</title>
 </head>
-<!-- Main Content of Dashboard -->
+
 <body>
     <!-- Header section -->
     <header class="site-header">
@@ -24,7 +25,7 @@
                 </button>
                 <input type="search" class="search-input" placeholder="Search">
             </div>
-            <a href="../../index.html">
+            <a href="../../main.html">
                 <img class="nav-logo" src="../../img/brand_name.jpg" alt="BAGus Logo">
             </a>
             <div class="nav-right">
@@ -69,6 +70,20 @@
                 <div class="hero-slide">
                     <img src="../../img/ad/ad5.jpg" class="hero-pics">
                 </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Order Summary -->
+        <aside class="order-summary">
+
+            <h2>ORDER SUMMARY</h2>
+
+            <div class="summary-item">
+                <span>SUBTOTAL</span>
+                <span>RM159.90</span>
             </div>
 
             <button type="button" class="hero-arrow hero-prev" id="heroPrev" aria-label="Previous slide">
@@ -85,30 +100,17 @@
                 <button class="hero-dot" data-index="3" aria-label="Slide 4"></button>
                 <button class="hero-dot" data-index="4" aria-label="Slide 5"></button>
             </div>
-        </section>
 
-        <!-- Sort -->
-        <section>
-            <div class="toolbar">
-                <div class="dropdown">
-                    <button class="btn" id="categoryBtn" type="button">
-                        <span class="material-icons" id="categoryIcon">category</span>
-                        <span id="categoryLabel">Category: All</span>
-                        <span class="material-icons">expand_more</span>
-                    </button>
-                    <ul class="dropdown-menu" id="categoryMenu"></ul>
-                </div>
+            <hr>
 
-                    <button class="btn" id="priceSortBtn" type="button">
-                    <span class="material-icons" id="priceSortIcon">arrow_upward</span>
-                    <span id="priceSortLabel">Price: Low to High</span>
-                    </button>
+            <div class="summary-total">
+                <h3>TOTAL</h3>
+                <span>RM159.90</span>
             </div>
 
-            <div class="product-grid" id="productGrid"></div>
 
-        </section>
-    </main>
+            <!-- Payment Methods -->
+            <section class="payment-section">
 
     <div class="drawer-overlay" id="drawerOverlay"></div>
 
@@ -133,19 +135,12 @@
                 </div>
                 <p class="drawer-item-desc">View your order history and track your delivery progress</p>
             </a>
-            <a href="#" class="drawer-item">
+            <a href="profile.html" class="drawer-item">
                 <div class="drawer-item-title">
                     <span class="material-symbols-outlined">person</span>
                     <span>Profile</span>
                 </div>
                 <p class="drawer-item-desc">Manage your personal information and account details</p>
-            </a>
-            <a href="#" class="drawer-item">
-                <div class="drawer-item-title">
-                    <span class="material-symbols-outlined">location_on</span>
-                    <span>Saved Addresses</span>
-                </div>
-                <p class="drawer-item-desc">Manage your delivery addresses for a convenient checkout</p>
             </a>
         </nav>
 
@@ -155,6 +150,5 @@
         </a>
     </aside>
 
-    
 </body>
 </html>
