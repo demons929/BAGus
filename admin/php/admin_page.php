@@ -1,7 +1,12 @@
 <?php
+session_start();
 header("Content-Type: application/json");
 require_once '../../connect.php';
 
+if(!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
+    http_response_code(403);
+    echo json_encode(['error' => 'Failed to retrieve orders.']);
+}
 try{
     // Get total number of orders
     $totalQuery = "SELECT COUNT(*) AS total_orders FROM orders";

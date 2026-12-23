@@ -43,9 +43,11 @@ $stmt->bind_param('s', $email);
 $stmt->execute();
 $user = $stmt->get_result()->fetch_assoc();
 
-if ($user && hash_equals($user['Password_Hash'], hash('sha256', $password))) {
+if ($user && hash_equals(strtolower($user['Password_Hash']), hash('sha256', $password))) {
     session_regenerate_id(true);
-    $_SESSION['user_id'] = $user['User_ID'];
+    $_SESSION['user_id']  = $user['User_ID'];
+    $_SESSION['username'] = $user['Username'];
+    $_SESSION['email']    = $user['Email'];
 
     if ($user['is_admin'] !== null) {
         $_SESSION['role']       = 'admin';
@@ -55,48 +57,11 @@ if ($user && hash_equals($user['Password_Hash'], hash('sha256', $password))) {
         $_SESSION['role'] = 'member';
         header('Location: ../html/main.html');
     } else {
-        die('Account is neither admin nor member.');
+        header('Location: ../../index.html?error=invalid_role');
     }
     exit;
 }
 
-$stmt->bind_param('s', $email);
-$stmt->execute();
-$user = $stmt->get_result()->fetch_assoc();
 $stmt->close();
-
-// Pass $pepper here as the 3rd argument if registration uses one
-if (!$user || !verifyMemberPassword($password, $user['Password_Hash'])) {
-    echo json_encode(['success' => false, 'message' => 'Invalid email or password.']);
-    echo  
-    exit;
-}
-
-session_regenerate_id(true);
-$_SESSION['user_id']  = $user['User_ID'];
-$_SESSION['username'] = $user['Username'];
-$_SESSION['email']    = $user['Email'];
-
-echo json_encode([
-    'success' => true,
-    'message' => 'Login successful!',
-    'user' => [
-        'id'       => $user['User_ID'],
-        'username' => $user['Username'],
-        'email'    => $user['Email']
-    ]
-]);
-
-/*Hash a newly registered member's (or user's) password using SHA-256. 
-Pass a consistent app-level $pepper (or read from config/env) across registration & login.*/
-function hashMemberPassword(string $password, string $pepper = ''): string
-{
-    return hash('sha256', $pepper . $password);
-}
-
-function verifyMemberPassword(string $password, string $storedHash, string $pepper = ''): bool
-{
-    $computed = hashMemberPassword($password, $pepper);
-    return hash_equals(strtolower($storedHash), strtolower($computed));
-}
-
+header('Location: ../../index.html?error=invalid_credentials');
+exit;
