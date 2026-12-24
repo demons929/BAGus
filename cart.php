@@ -16,7 +16,7 @@ On logout: Destroying the session clears $_SESSION['cart'] automatically.*/
 declare(strict_types=1);
 session_start();
 header('Content-Type: application/json');
-require_once __DIR__ . '../../connect.php'; 
+require_once __DIR__ . '/connect.php'; 
   
 if (!isset($_SESSION['cart']) || !is_array($_SESSION['cart'])) {
     $_SESSION['cart'] = [];

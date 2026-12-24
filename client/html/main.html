@@ -8,9 +8,11 @@
     <link rel="stylesheet" href="../../client/css/client_layout.css?v=2">
     <link rel="stylesheet" href="../../index.css">
     <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../cart.css">
     <script src="../js/main.js" defer></script>
     <script src="../js/script.js" defer></script>
     <script src="../js/profile.js" defer></script>
+    <script src="../../cart.js" defer></script>
     <title>BAGus</title>
 </head>
 <!-- Main Content of Dashboard -->
@@ -29,7 +31,7 @@
                 <img class="nav-logo" src="../../img/brand_name.jpg" alt="BAGus Logo">
             </a>
             <div class="nav-right">
-                <button class="nav-icon-btn" aria-label="Shopping Bag">
+                <button class="nav-icon-btn" id="cartBtn" aria-label="Shopping Bag">
                     <span class="material-symbols-outlined">shopping_bag</span>
                 </button>
                 <button class="nav-icon-btn" id="profileBtn" aria-label="Account">
@@ -149,6 +151,29 @@
         </a>
     </aside>
 
-    
+    <!-- Cart Drawer-->
+    <div class="drawer-overlay" id="cartDrawerOverlay"></div>
+
+        <aside class="cart-drawer" id="cartDrawer" aria-label="Cart">
+            <div class="drawer-top">
+                <button type="button" class="drawer-close" id="cartDrawerCloseBtn" aria-label="Close cart">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="drawer-cart">
+                <h2 class="drawer-title" id="drawerTitle">My Cart</h2>
+                <p class="drawer-detail" id="drawerDetail">Show your wardrobe some love and browse our latest styles today.</p>
+            </div>
+
+            <nav class="drawer-links">
+                <a href="#" class="drawer-item">
+                    <div class="drawer-item-img" id="loadCart"></div>
+                    <p class="drawer-item-desc"></p>
+                </a>
+            </nav>
+
+            <button class="btn-invert2" onclick="window.location.href='checkout.html'">Checkout</button>
+        </aside>
 </body>
 </html>
