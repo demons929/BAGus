@@ -146,11 +146,11 @@
     </div>
 
     <!-- Cart Drawer-->
-    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="drawer-overlay" id="cartDrawerOverlay"></div>
 
         <aside class="cart-drawer" id="cartDrawer" aria-label="Cart">
             <div class="drawer-top">
-                <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">
+                <button type="button" class="drawer-close" id="cartDrawerCloseBtn" aria-label="Close cart">
                     <span class="material-symbols-outlined">close</span>
                 </button>
             </div>
@@ -163,23 +163,10 @@
             <nav class="drawer-links">
                 <a href="#" class="drawer-item">
                     <div class="drawer-item-img" id="loadCart"></div>
-                    <p class="drawer-item-desc">View your order history and track your delivery progress</p>
-                </a>
-                <a href="#" class="drawer-item">
-                    <div class="drawer-item-title">
-                        <span class="material-symbols-outlined">person</span>
-                        <span>Profile</span>
-                    </div>
-                    <p class="drawer-item-desc">Manage your personal information and account details</p>
-                </a>
-                <a href="#" class="drawer-item">
-                    <div class="drawer-item-title">
-                        <span class="material-symbols-outlined">location_on</span>
-                        <span>Saved Addresses</span>
-                    </div>
-                    <p class="drawer-item-desc">Manage your delivery addresses for a convenient checkout</p>
+                    <p class="drawer-item-desc"></p>
                 </a>
             </nav>
+            <button class="btn-invert2" onclick="closeCartDrawer(); document.getElementById('loginForm').style.display='block'">Checkout</button>
         </aside>
 
 </body>

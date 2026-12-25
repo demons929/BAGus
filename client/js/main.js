@@ -169,6 +169,41 @@ function renderProducts(products) {
         addToCartBtn.dataset.productId = product.Product_ID;
         addToCartBtn.innerHTML = '<span class="material-symbols-outlined">shopping_bag</span>';
 
+        const inStock = Number(product.Stock_Quantity) > 0;
+        if (!inStock) {
+            addToCartBtn.disabled = true;
+            addToCartBtn.title = 'Out of Stock';
+        }
+        
+        addToCartBtn.addEventListener('click',async ()=>{
+            addToCartBtn.disabled = true;
+
+            const formData = new FormData();
+            formData.append('product_id', product.Product_ID);
+            formData.append('qty', 1);
+
+            try{
+                const res = await fetch('../../cart.php',{
+                    method: 'POST',
+                    body: formData 
+                });
+                const data = await res.json();
+
+                if(!res.ok || !data.success){
+                    alert(data.message || 'Could not add item to cart.');
+                    return;
+                }
+
+                if (typeof loadCart === 'function') await loadCart();
+                if(typeof openCartDrawer === 'function') openCartDrawer();
+            } catch (err) {
+                console.error('Add to cart failed:', err);
+                alert('Unable to add item right now.');
+            }finally{
+                if (inStock) addToCartBtn.disabled = false;
+            }
+        });
+
         const img = document.createElement('img');
         img.className = 'product-image';
         // Use product.Product_Image when the DB column exists:

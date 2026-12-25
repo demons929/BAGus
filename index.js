@@ -257,7 +257,7 @@ function renderProducts(products) {
             formData.append('qty', 1);
 
             try{
-                const res = await fetch('client/php/cart.php',{
+                const res = await fetch('cart.php',{
                     method: 'POST',
                     body: formData 
                 });
@@ -269,7 +269,7 @@ function renderProducts(products) {
                 }
 
                 if (typeof loadCart === 'function') await loadCart();
-                if(typeof openDrawer === 'function') openDrawer();
+                if (typeof openCartDrawer === 'function') openCartDrawer();
             } catch (err) {
                 console.error('Add to cart failed:', err);
                 alert('Unable to add item right now.');
