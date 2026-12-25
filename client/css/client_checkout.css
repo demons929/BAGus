@@ -1,21 +1,378 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f5f5;
+    font-family: 'Poppins', sans-serif;
+    color: #222;
+}
+
+.checkout-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 28px;
+
+    width: min(1200px, 95%);
+    margin: 30px auto;
+    padding: 45px 50px;
+
+    background: #fff;
+    border-radius: 6px;
+}
+
 .close-btn {
     position: absolute;
-    top: 15px;
-    right: 18px;
+    top: 18px;
+    right: 20px;
 
-    background: transparent;
     border: none;
-    outline: none;
+    background: transparent;
 
-    color: #333;
-    font-size: 26px;
-    font-weight: 300;
-    line-height: 1;
-
+    font-size: 28px;
+    color: #777;
     cursor: pointer;
-    transition: color 0.2s ease;
 }
 
 .close-btn:hover {
     color: #8b1e3f;
+}
+
+.checkout-details {
+    min-width: 0;
+}
+
+.checkout-details h1 {
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+
+    border-bottom: 3px solid #ddd;
+
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.product-section {
+    margin-bottom: 35px;
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.product-table thead {
+    border-bottom: 3px solid #ddd;
+}
+
+.product-table th {
+    padding: 8px 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.product-table th:first-child {
+    text-align: left;
+}
+
+.product-table td {
+    padding: 15px 10px;
+    font-size: 13px;
+}
+
+.product-table td:first-child {
+    text-align: left;
+}
+
+.product-table img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.quantity-control button {
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.quantity-control input {
+    width: 30px;
+    height: 28px;
+    text-align: center;
+}
+
+.delivery-section {
+    border-top: 3px solid #ddd;
+    padding-top: 12px;
+}
+
+.delivery-section h2 {
+    margin: 0 0 12px;
+
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.delivery-address {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 9px 12px;
+    margin-bottom: 12px;
+
+    border: 2px solid #ccc;
+    border-radius: 4px;
+}
+
+.address-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.address-info p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.location-icon {
+    font-size: 16px;
+}
+
+.change-address {
+    border: none;
+    background: transparent;
+    color: #8b1e3f;
+
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delivery-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.delivery-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 85px;
+    padding: 12px;
+
+    border: 2px solid #ccc;
+    border-radius: 4px;
+
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.delivery-option:has(input:checked) {
+    border-color: #888;
+}
+
+.delivery-option input {
+    accent-color: #222;
+    cursor: pointer;
+}
+
+.delivery-icon {
+    font-size: 28px;
+}
+
+.delivery-info h3 {
+    margin: 0 0 3px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.delivery-info p {
+    margin: 2px 0;
+    font-size: 10px;
+    color: #666;
+}
+
+.free-label {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 12px;
+
+    background: #c8f3c2;
+    color: #267b25;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.return-policy {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 22px;
+    padding: 8px 12px;
+
+    border: 2px solid #ccc;
+    border-radius: 4px;
+}
+
+.return-policy p {
+    margin: 0;
+    font-size: 11px;
+}
+
+.return-policy a {
+    color: #8b1e3f;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.order-summary {
+    align-self: start;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    padding: 25px;
+    background: #f1e2d0;
+    border-radius: 4px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-summary h2 {
+    margin: 0 0 10px;
+
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-item span {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.order-summary hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #c9b9a6;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-total h3 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.summary-total span {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.payment-section h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment-button {
+    width: 100%;
+    min-height: 42px;
+
+    border: none;
+    border-radius: 3px;
+
+    background: #202020;
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.payment-button:hover {
+    background: #8b1e3f;
+}
+
+@media (max-width: 850px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+        padding: 35px 25px;
+    }
+
+    .order-summary {
+        width: 100%;
+    }
+}
+
+@media (max-width: 550px) {
+    .delivery-options {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-container {
+        width: 100%;
+        margin: 0;
+        padding: 35px 18px;
+    }
+
+    .product-table th,
+    .product-table td {
+        padding: 8px 4px;
+        font-size: 10px;
+    }
+
+    .product-table img {
+        width: 50px;
+        height: 50px;
+    }
 }
