@@ -10,41 +10,29 @@
     <script src="register.js" defer></script>
     <title>BAGus - Create an Account</title>
 </head>
+
 <body>
-    <!-- Header section matching index.html -->
+    <!-- Header: BAGus logo -->
     <header class="site-header">
-        <div class="navbar">
-            <div class="nav-left search-box">
-                <button type="button" class="nav-icon-btn search-toggle" aria-label="Search">
-                    <span class="material-symbols-outlined">search</span>
-                </button>
-                <input type="search" class="search-input" placeholder="Search">
-            </div>
+        <div class="navbar" style = "display: flex; justify-content: center; align-items: center;">
             <a href="index.html">
                 <img class="nav-logo" src="img/brand_name.jpg" alt="BAGus Logo">
             </a>
-            <div class="nav-right">
-                <button type="button" class="nav-icon-btn" aria-label="Shopping Bag" onclick="window.location.href='index.html'">
-                    <span class="material-symbols-outlined">shopping_bag</span>
-                </button>
-                <button type="button" class="nav-icon-btn" aria-label="Account" onclick="window.location.href='index.html'">
-                    <span class="material-symbols-outlined">person</span>
-                </button>
-            </div>
         </div>
     </header>
 
     <main class="register-container">
         <div class="register-header">
             <h1>Create an Account</h1>
-            <p>Unlock 10% off* and receive the latest style updates.<br>*Valid on your first purchase</p>
         </div>
 
-        <!-- Inline feedback message (shown if server returns a validation error) -->
+        <!-- Server validation error message -->
         <div id="formErrorBanner" class="form-error-banner" hidden></div>
 
+        <!-- Member Registration Form -->
         <form id="RegistrationForm" action="client/php/register.php" method="POST">
             <div class="form-grid">
+
                 <!-- Row 1: Username & Email -->
                 <div class="form-group">
                     <label for="username">Username</label>
@@ -76,9 +64,10 @@
                 <div class="form-group">
                     <label for="gender">Gender</label>
                     <select id="gender" name="gender" required>
-                        <option value="">Select Gender</option>
+                        <option value="" disabled selected>Select Gender</option>
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
                     </select>
                 </div>
 
@@ -121,12 +110,13 @@
                 <!-- Row 5: Phone Number & Address -->
                 <div class="form-group">
                     <label for="phone">Phone Number (Optional)</label>
-                    <input type="tel" id="phone" name="phone" maxlength="15" placeholder="e.g. 012-3456789">
+                    <input type="tel" id="phone" name="phone" pattern = "[0-9]{3}-[0-9]{7,8}" 
+                           maxlength ="15" placeholder="e.g. 012-3456789" title = "Phone number must be in the format XXX-XXXXXXX or XXX-XXXXXXXX">
                 </div>
 
                 <div class="form-group">
                     <label for="address">Address</label>
-                    <textarea id="address" name="address" rows="2" maxlength="255" required></textarea>
+                    <textarea id="address" name="address" rows="1" maxlength="255" required></textarea>
                 </div>
             </div>
 
@@ -135,13 +125,9 @@
                 <button type="submit" class="btn-invert">CREATE AN ACCOUNT</button>
             </div>
 
-            <!-- Marketing Opt-in Checkbox -->
-            <div class="marketing-optin">
-                <label class="checkbox-label">
-                    <input type="checkbox" name="marketing_optin" value="1">
-                    <span>Tick this box to get <strong>10% off*</strong> when you subscribe to <a href="#">our marketing communications</a>.</span>
-                </label>
-            </div>
+            <!--Privacy Statement-->
+            <p class="terms-notice">
+                By creating an account, you acknowledge that your personal information will be used for account registration, order processing and related BAGus services. </p>
 
             <p class="login-redirect">
                 Already have an account? <a href="index.html">Sign In</a>
