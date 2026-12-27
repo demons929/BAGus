@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/admin_global_style.css">
+    <link rel="stylesheet" href="../css/admin_layout.css">
+    <link rel="stylesheet" href="../css/admin_components.css">
+    <link rel="stylesheet" href="../css/admin_reports.css?v2">
+
+    <title>Bagus - Reports (Admin)</title>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="../../img/logo.jpg" width="30" height="30">
+            </div>
+            <p>ADMIN</p>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-details">
+                <p>Hi, Jacky B</p>
+                <p>ADMIN00001</p>
+            </div>
+
+            <div class="profile-icon">
+                <span></span>
+            </div>
+        </div>
+
+    </header>
+
+
+    <main class="layout">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+
+            <ul>
+                <li>
+                    <a href="admin_dashboard.html">
+                        <span class="nav-icon">[D]</span>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="admin_orders.html">
+                        <span class="nav-icon">[D]</span>
+                        Orders
+                    </a>
+                </li>
+
+                <li>
+                    <a href="">
+                        <span class="nav-icon">[D]</span>
+                        Members
+                    </a>
+                </li>
+
+                <li>
+                    <a href="admin_products.html">
+                        <span class="nav-icon">[D]</span>
+                        Products
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="admin_reports.html">
+                        <span class="nav-icon">[D]</span>
+                        Reports
+                    </a>
+                </li>
+            </ul>
+
+            <a href="../../client/php/logout.php">
+                <button>
+                    <span class="nav-icon">[D]</span>
+                    Log Out
+                </button>
+            </a>
+
+        </nav>
+
+
+        <!-- Main Content -->
+        <section class="main-content">
+
+            <h1>Reports</h1>
+
+
+            <!-- Report Filters -->
+            <section class="report-filters">
+
+                <div class="filter-group">
+                    <label for="report-period">Report Period</label>
+
+                    <input
+                        type="date"
+                        id="report-period"
+                        value="2026-03-01"
+                    >
+
+                    <span> - </span>
+
+                    <input
+                        type="date"
+                        id="report-end"
+                        value="2026-03-31"
+                    >
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="group-by">Group By</label>
+
+                    <select id="group-by">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="payment-method">Payment Method</label>
+
+                    <select id="payment-method">
+                        <option value="all">All Methods</option>
+                        <option value="card">Debit/Credit Card</option>
+                        <option value="fpx">Online Banking</option>
+                        <option value="ewallet">E-Wallet</option>
+                    </select>
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="order-status">Order Status</label>
+
+                    <select id="order-status">
+                        <option value="all">All Status</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+
+                <button class="generate-btn">
+                    Generate Report
+                </button>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="report-statistics">
+
+                <article class="report-stat-card">
+
+                    <span class="stat-icon">[O]</span>
+
+                    <div>
+                        <p>Total Orders</p>
+                        <h2>128</h2>
+                    </div>
+
+                </article>
+
+
+                <article class="report-stat-card">
+
+                    <span class="stat-icon">$</span>
+
+                    <div>
+                        <p>Total Sales</p>
+                        <h2>RM38,888.90</h2>
+                    </div>
+
+                </article>
+
+
+                <article class="report-stat-card">
+
+                    <span class="stat-icon">[P]</span>
+
+                    <div>
+                        <p>Total Items Sold</p>
+                        <h2>RM138,888.90</h2>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- Sales Trend and Top Selling Products -->
+            <section class="report-overview">
+
+
+                <!-- Sales Trend -->
+                <article class="sales-trend">
+
+                    <h2>Sales Trend</h2>
+
+                    <div class="chart-container">
+
+                        <!-- SVG Sales Chart -->
+                        <svg viewBox="0 0 500 190"
+                             class="sales-chart">
+
+                            <!-- Horizontal Grid Lines -->
+                            <line x1="45" y1="15" x2="480" y2="15"/>
+                            <line x1="45" y1="45" x2="480" y2="45"/>
+                            <line x1="45" y1="75" x2="480" y2="75"/>
+                            <line x1="45" y1="105" x2="480" y2="105"/>
+                            <line x1="45" y1="135" x2="480" y2="135"/>
+                            <line x1="45" y1="165" x2="480" y2="165"/>
+
+                            <!-- Y Axis Labels -->
+                            <g class="chart-label">
+                                <text x="5" y="18">5,000</text>
+                                <text x="5" y="48">4,000</text>
+                                <text x="5" y="78">3,000</text>
+                                <text x="5" y="108">2,000</text>
+                                <text x="5" y="138">1,000</text>
+                                <text x="20" y="168">0</text>
+                            </g>
+
+                            <!-- Sales Area -->
+                            <path
+                                class="chart-area"
+                                d="M45 145
+                                   L85 132
+                                   L125 112
+                                   L165 118
+                                   L205 100
+                                   L245 92
+                                   L285 82
+                                   L325 88
+                                   L365 65
+                                   L405 40
+                                   L445 48
+                                   L480 20
+                                   L480 165
+                                   L45 165 Z"
+                            />
+
+                            <!-- Sales Line -->
+                            <path
+                                class="chart-line"
+                                d="M45 145
+                                   L85 132
+                                   L125 112
+                                   L165 118
+                                   L205 100
+                                   L245 92
+                                   L285 82
+                                   L325 88
+                                   L365 65
+                                   L405 40
+                                   L445 48
+                                   L480 20"
+                            />
+
+                            <!-- Data Points -->
+                            <g class="chart-points">
+                                <circle cx="45" cy="145" r="3"/>
+                                <circle cx="85" cy="132" r="3"/>
+                                <circle cx="125" cy="112" r="3"/>
+                                <circle cx="165" cy="118" r="3"/>
+                                <circle cx="205" cy="100" r="3"/>
+                                <circle cx="245" cy="92" r="3"/>
+                                <circle cx="285" cy="82" r="3"/>
+                                <circle cx="325" cy="88" r="3"/>
+                                <circle cx="365" cy="65" r="3"/>
+                                <circle cx="405" cy="40" r="3"/>
+                                <circle cx="445" cy="48" r="3"/>
+                                <circle cx="480" cy="20" r="3"/>
+                            </g>
+
+                            <!-- X Axis Labels -->
+                            <g class="chart-label">
+                                <text x="45" y="185">1 Mar</text>
+                                <text x="115" y="185">5 Mar</text>
+                                <text x="180" y="185">10 Mar</text>
+                                <text x="250" y="185">15 Mar</text>
+                                <text x="320" y="185">20 Mar</text>
+                                <text x="390" y="185">25 Mar</text>
+                                <text x="455" y="185">31 Mar</text>
+                            </g>
+
+                        </svg>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Top Selling Products -->
+                <article class="top-products">
+
+                    <h2>Top Selling Product</h2>
+
+                    <div class="product-list">
+
+
+                        <!-- Product 1 -->
+                        <div class="top-product-card">
+
+                            <div class="product-image">
+                                <img
+                                    src="../../img/products/product1.jpg"
+                                    alt="Bagus Solène"
+                                >
+                            </div>
+
+                            <div class="product-details">
+
+                                <p class="product-name">
+                                    BAGUS Solène
+                                </p>
+
+                                <h3>35 units</h3>
+
+                                <p>Sold in last 7 days</p>
+
+                                <small>RM10,498.50 revenue</small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Product 2 -->
+                        <div class="top-product-card">
+
+                            <div class="product-image">
+                                <img
+                                    src="../../img/products/product2.jpg"
+                                    alt="Bagus Product"
+                                >
+                            </div>
+
+                            <div class="product-details">
+
+                                <p class="product-name">
+                                    BAGUS Product
+                                </p>
+
+                                <h3>25 units</h3>
+
+                                <p>Sold in last 7 days</p>
+
+                                <small>RM9,999.00 revenue</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- Transactions -->
+            <section class="transactions">
+
+
+                <!-- Transaction Header -->
+                <div class="transaction-header">
+
+                    <h2>Transactions</h2>
+
+                    <div class="export-buttons">
+
+                        <button class="export-btn">
+                            [PDF] Export PDF
+                        </button>
+
+                        <button class="export-btn">
+                            [CSV] Export CSV
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Transactions Table -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Payment ID</th>
+                                <th>Order ID</th>
+                                <th>User ID</th>
+                                <th>Date & Time</th>
+                                <th>Payment Method</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+                                <td>PD3344556677</td>
+                                <td>#BG10033440</td>
+                                <td>CCC99447</td>
+                                <td>18 Mar 2026, 10:24 P.M.</td>
+                                <td>Debit/Credit Card</td>
+                                <td>RM159.90</td>
+                                <td class="completed">Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>PD3344556678</td>
+                                <td>#BG10033441</td>
+                                <td>CCC99448</td>
+                                <td>18 Mar 2026, 11:15 A.M.</td>
+                                <td>Online Banking</td>
+                                <td>RM259.90</td>
+                                <td class="completed">Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>PD3344556679</td>
+                                <td>#BG10033442</td>
+                                <td>CCC99449</td>
+                                <td>19 Mar 2026, 02:30 P.M.</td>
+                                <td>E-Wallet</td>
+                                <td>RM89.90</td>
+                                <td class="completed">Completed</td>
+                            </tr>
+
+                            <tr>
+                                <td>PD3344556680</td>
+                                <td>#BG10033443</td>
+                                <td>CCC99450</td>
+                                <td>20 Mar 2026, 09:45 A.M.</td>
+                                <td>Debit/Credit Card</td>
+                                <td>RM199.90</td>
+                                <td class="completed">Completed</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

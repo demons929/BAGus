@@ -1,0 +1,459 @@
+.report-filters{
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr 1fr 1fr auto;
+    align-items: end;
+    gap: 12px;
+    padding: 12px;
+    background-color: var(--secondary-text-color);
+    border-radius: 8px;
+}
+
+.filter-group{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.filter-group label{
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.filter-group input,
+.filter-group select{
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding: 5px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: white;
+    font-family: inherit;
+    font-size: 10px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus{
+    outline: 1px solid var(--primary-color);
+}
+
+.generate-btn{
+    height: 32px;
+    padding: 0 15px;
+    background-color: #800020;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.generate-btn:hover{
+    background-color: var(--primary-color);
+}
+
+
+/* =========================================
+   REPORT STATISTICS
+========================================= */
+
+.report-statistics{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.report-stat-card{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 18px;
+    background-color: var(--secondary-text-color);
+    border-radius: 7px;
+    min-width: 0;
+}
+
+.stat-icon{
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.report-stat-card div{
+    min-width: 0;
+}
+
+.report-stat-card p{
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.report-stat-card h2{
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+
+/* 
+   REPORT OVERVIEW
+*/
+
+.report-overview{
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 12px;
+    min-width: 0;
+}
+
+
+.sales-trend,
+.top-products{
+    background-color: var(--secondary-text-color);
+    padding: 10px;
+    border-radius: 7px;
+    min-width: 0;
+}
+
+.sales-trend h2,
+.top-products h2{
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.chart-container{
+    width: 100%;
+    height: 145px;
+}
+
+.sales-chart{
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Chart grid lines */
+.sales-chart line{
+    stroke: #D5C3B1;
+    stroke-width: 0.8;
+}
+
+/* Chart labels */
+.chart-label{
+    fill: #555555;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+}
+
+/* Chart area */
+.chart-area{
+    fill: #D9BFC4;
+    opacity: 0.5;
+}
+
+/* Chart line */
+.chart-line{
+    fill: none;
+    stroke: #800020;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+/* Chart data points */
+.chart-points circle{
+    fill: #800020;
+}
+
+
+/* =========================================
+   TOP SELLING PRODUCTS
+========================================= */
+
+.product-list{
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 3px;
+}
+
+.product-list::-webkit-scrollbar{
+    height: 4px;
+}
+
+.product-list::-webkit-scrollbar-thumb{
+    background-color: #B58B91;
+    border-radius: 5px;
+}
+
+.top-product-card{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 210px;
+    min-width: 0;
+    height: 110px;
+    padding: 8px;
+    background-color: #C9828D;
+    border-radius: 7px;
+}
+
+.product-image{
+    width: 70px;
+    height: 90px;
+    flex-shrink: 0;
+    background-color: #F8F3F0;
+    border: 3px solid #B47780;
+    border-radius: 7px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.product-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-details{
+    min-width: 0;
+}
+
+.product-name{
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-details h3{
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    margin: 5px 0;
+}
+
+.product-details p:not(.product-name){
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.product-details small{
+    display: block;
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   TRANSACTIONS SECTION
+========================================= */
+
+.transactions{
+    background-color: var(--secondary-text-color);
+    padding: 10px;
+    border-radius: 7px;
+    min-width: 0;
+}
+
+/* Transaction header */
+.transaction-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.transaction-header h2{
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Export buttons */
+.export-buttons{
+    display: flex;
+    gap: 5px;
+}
+
+.export-btn{
+    padding: 5px 10px;
+    background-color: transparent;
+    border: 1px solid #800020;
+    border-radius: 4px;
+    color: #800020;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.export-btn:hover{
+    background-color: #800020;
+    color: white;
+}
+
+
+/* =========================================
+   TRANSACTIONS TABLE
+========================================= */
+
+.table-container{
+    width: 100%;
+    overflow-x: auto;
+}
+
+.transactions table{
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    table-layout: auto;
+    font-size: 10px;
+}
+
+/* Table heading */
+.transactions thead{
+    background-color: #C9828D;
+    color: var(--primary-color);
+}
+
+.transactions th{
+    padding: 8px 7px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Rounded table header */
+.transactions th:first-child{
+    border-radius: 6px 0 0 6px;
+}
+
+.transactions th:last-child{
+    border-radius: 0 6px 6px 0;
+}
+
+/* Table body */
+.transactions td{
+    padding: 9px 7px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #E2D1C0;
+    font-size: 9px;
+}
+
+.transactions tbody tr:hover{
+    background-color: #E8D4C0;
+}
+
+/* Completed status */
+.transactions .completed{
+    color: #477A42;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 1100px){
+
+    .report-filters{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .generate-btn{
+        width: 100%;
+    }
+
+    .report-overview{
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media screen and (max-width: 768px){
+
+    .sidebar{
+        width: 180px;
+    }
+
+    .main-content{
+        padding: 15px;
+    }
+
+    .report-statistics{
+        grid-template-columns: 1fr;
+    }
+
+    .report-filters{
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+@media screen and (max-width: 480px){
+
+    .sidebar{
+        width: 65px;
+    }
+
+    .sidebar li a{
+        padding: 12px;
+        font-size: 0;
+        justify-content: center;
+    }
+
+    .sidebar button{
+        font-size: 0;
+    }
+
+    .transaction-header{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .report-filters{
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.sidebar {
+    align-self: stretch;
+}
+
+.sidebar > a {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+}
+
+.sidebar > a button {
+    display: block;
+    width: 100%;
+    height: 60px;
+    box-sizing: border-box;
+}
