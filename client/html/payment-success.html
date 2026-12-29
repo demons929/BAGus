@@ -1,29 +1,33 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Confirmation | BAGUS</title>
+    <title>Order Confirmation | BAGus</title>
 
     <link rel="stylesheet" href="../css/client_global_style.css">
     <link rel="stylesheet" href="../css/payment_success.css">
+    <style>
+        .receipt-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+        .print-button { background: #fff; color: #111; border: 1.5px solid #111; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .print-button:hover { background: #f3f3f3; }
+        @media print { .receipt-actions { display: none; } body { background: #fff; } }
+    </style>
 </head>
 <body>
 
     <main class="success-container">
 
-        <div class="brand-logo">B<span>J</span></div>
+        <div class="brand-logo">BAG<span>us</span></div>
 
-        <div class="success-icon">•</div>
+        <div class="success-icon">✓</div>
 
         <h1>Order Placed Successfully</h1>
         <p class="success-message">
-            Thank you! Your order has been confirmed.
+            Thank you! Your order receipt is ready below.
         </p>
 
         <section class="order-summary">
-
             <div class="summary-item">
                 <span>Order Number</span>
                 <strong id="order-number">-</strong>
@@ -35,10 +39,14 @@
             </div>
 
             <div class="summary-item">
+                <span>Payment Method</span>
+                <strong id="payment-method">-</strong>
+            </div>
+
+            <div class="summary-item">
                 <span>Total Amount</span>
                 <strong class="total-paid" id="total-paid">RM0.00</strong>
             </div>
-
         </section>
 
         <section class="ordered-products">
@@ -46,7 +54,6 @@
         </section>
 
         <div class="delivery-information">
-
             <div class="delivery-item">
                 <span class="delivery-icon">🚚</span>
                 <div>
@@ -62,12 +69,19 @@
                     <p id="delivery-address">Your delivery address</p>
                 </div>
             </div>
-
         </div>
 
-        <button class="home-button" onclick="goHome()">
-            Back to Main Page
-        </button>
+        <div class="receipt-actions">
+            <button type="button" class="print-button" onclick="window.print()">
+                Print / Save as PDF
+            </button>
+            <button type="button" class="home-button" onclick="goOrders()">
+                View My Orders
+            </button>
+            <button type="button" class="home-button" onclick="goHome()">
+                Back to Shop
+            </button>
+        </div>
 
     </main>
 

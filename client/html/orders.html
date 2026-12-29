@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | BAGus</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link rel="stylesheet" href="../css/client_global_style.css">
+    <link rel="stylesheet" href="../css/client_layout.css?v=12">
+    <link rel="stylesheet" href="../../index.css">
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../js/orders.js" defer></script>
+    <style>
+        .orders-page { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+        .orders-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .order-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+        .order-card-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 12px; }
+        .order-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #f3f3f3; color: #222; }
+        .order-items-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .order-items-table th, .order-items-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #f2f2f2; }
+        .order-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px; flex-wrap: wrap; gap: 8px; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="navbar">
+            <div></div>
+            <a href="main.html">
+                <img class="nav-logo" src="../../img/brand_name.jpg" alt="BAGus Logo">
+            </a>
+            <div class="nav-right">
+                <a href="profile.html" class="nav-icon-btn" aria-label="Profile">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="orders-page">
+        <a href="main.html" class="profile-back">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Back to Shop</span>
+        </a>
+
+        <div class="orders-header">
+            <div>
+                <h1>My Orders</h1>
+                <p>View your transaction history, quantities, prices, and payment status.</p>
+            </div>
+        </div>
+
+        <div id="ordersList">
+            <p>Loading your orders...</p>
+        </div>
+    </main>
+</body>
+</html>

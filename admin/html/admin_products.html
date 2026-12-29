@@ -7,142 +7,106 @@
     <link rel="stylesheet" href="../css/admin_layout.css">
     <link rel="stylesheet" href="../css/admin_components.css">
     <link rel="stylesheet" href="../css/admin_products.css">
-    <title>Bagus - Admin Dashboard</title>
+    <script src="../js/admin_products.js" defer></script>
+    <title>BAGus - Manage Products</title>
+    <style>
+        .products-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .btn-dark { background: #111; color: #fff; border: none; padding: 9px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-sm { padding: 5px 10px; border-radius: 6px; border: 1px solid #ccc; background: #fff; cursor: pointer; font-size: 12px; }
+        .btn-danger { border-color: #c62828; color: #c62828; }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-backdrop.open { display: flex; }
+        .modal-card { background: #fff; border-radius: 12px; padding: 24px; width: min(440px, 92vw); }
+        .modal-card label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; }
+        .modal-card input, .modal-card textarea, .modal-card select { width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    </style>
 </head>
-<!-- Main Content of Dashboard -->
 <body>
-    <!-- Header section -->
     <header class="topbar">
         <div class="brand">
-            <!-- Bagus Logo -->
             <div class="brand-logo">
-                <img src="../../img/logo.jpg" width="30" length="30">
+                <img src="../../img/logo.jpg" width="30" height="30" alt="BAGus Logo">
             </div>
-            <!-- Details -->
             <p>ADMIN</p>
         </div>
-       <div class="admin-profile">
+        <div class="admin-profile">
             <div class="admin-details">
-                <p>Hi, Jacky B</p>
-                <p>ADMIN00001</p>
+                <p>Admin Portal</p>
+                <p>BAGus Store</p>
             </div>
-            <!-- Profile Logo -->
-            <div class="profile-icon">
-                <span></span>
-            </div>
-       </div>
+            <div class="profile-icon"><span></span></div>
+        </div>
     </header>
- 
+
     <main class="layout">
         <nav class="sidebar">
             <ul>
-                <li class="">
-                    <a href="admin_dashboard.html">
-                        <span class="nav-icon">[D]</span>
-                        Dashboard
-                    </a>
-                </li>
-                <li class="">
-                    <a href="admin_orders.html">
-                        <span class="nav-icon">[D]</span>
-                        Orders
-                    </a>
-                </li>
-                <li><a href="">
-                        <span class="nav-icon">[D]</span>
-                        Members
-                    </a>
-                </li>
-                <li class="active"><a href="admin_products.html">
-                        <span class="nav-icon">[D]</span>
-                        Products
-                    </a>
-                </li>
-                <li><a href="">
-                        <span class="nav-icon">[D]</span>
-                        Reports
-                    </a>
-                </li>
+                <li><a href="admin_dashboard.html">Dashboard</a></li>
+                <li><a href="admin_orders.html">Orders</a></li>
+                <li><a href="admin_members.html">Members</a></li>
+                <li class="active"><a href="admin_products.html">Products</a></li>
+                <li><a href="admin_reports.html">Reports</a></li>
             </ul>
             <a href="../../client/php/logout.php">
-            <button>
-                <span class="nav-icon">
-                    [D]
-                </span>
-                Log Out
-            </button>
+                <button type="button">Log Out</button>
             </a>
         </nav>
+
         <section class="main-content">
-           <h1>Products (8)</h1>
-           <section class="products">
-            <section class="button-rows">
-                <button class="active-button">All</button>
-                <button>Signature</button>
-                <button>New</button>
-                <button>Hot</button>
-                <button>$ Low - High</button>
+            <div class="products-header">
+                <h1 id="productsTitle">Products (0)</h1>
+                <button type="button" class="btn-dark" id="addProductBtn">+ Add Product</button>
+            </div>
+
+            <section class="products">
+                <section class="button-rows" id="productFilters">
+                    <button type="button" class="active-button" data-sort="id">All</button>
+                    <button type="button" data-sort="price_asc">Price: Low - High</button>
+                    <button type="button" data-sort="price_desc">Price: High - Low</button>
+                </section>
+                <section class="product-card-container" id="adminProductGrid">
+                    <p>Loading products...</p>
+                </section>
             </section>
-            <section class="product-card-container">
-                <div class="product-card">
-                    <img src="../../img/bag.jpg" alt="bag">
-                    <div class="product-card-details">
-                        <h3>BAGUS Celeste</h3>
-                        <p>Signature</p>
-                        <div class="more-options">
-                            <h3>RM159.90</h3>
-                            <span>[T]</span>
-                        </div>
-                    </div>
-                </div>
-                 <div class="product-card">
-                    <img src="../../img/bag.jpg" alt="bag">
-                    <div class="product-card-details">
-                        <h3>BAGUS Celeste</h3>
-                        <p>Signature</p>
-                        <div class="more-options">
-                            <h3>RM159.90</h3>
-                            <span>[T]</span>
-                        </div>
-                    </div>
-                </div>
-                 <div class="product-card">
-                    <img src="../../img/bag.jpg" alt="bag">
-                    <div class="product-card-details">
-                        <h3>BAGUS Celeste</h3>
-                        <p>Signature</p>
-                        <div class="more-options">
-                            <h3>RM159.90</h3>
-                            <span>[T]</span>
-                        </div>
-                    </div>
-                </div>
-                 <div class="product-card">
-                    <img src="../../img/bag.jpg" alt="bag">
-                    <div class="product-card-details">
-                        <h3>BAGUS Celeste</h3>
-                        <p>Signature</p>
-                        <div class="more-options">
-                            <h3>RM159.90</h3>
-                            <span>[T]</span>
-                        </div>
-                    </div>
-                </div>
-                 <div class="product-card">
-                    <img src="../../img/bag.jpg" alt="bag">
-                    <div class="product-card-details">
-                        <h3>BAGUS Celeste</h3>
-                        <p>Signature</p>
-                        <div class="more-options">
-                            <h3>RM159.90</h3>
-                            <span>[T]</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </section>
         </section>
     </main>
 
+    <div class="modal-backdrop" id="productModal" aria-hidden="true">
+        <div class="modal-card">
+            <h2 id="productModalTitle">Add Product</h2>
+            <form id="productForm">
+                <input type="hidden" id="prodMode" value="create">
+                <label for="prodId">Product ID (leave blank to auto-generate on create)</label>
+                <input type="text" id="prodId" placeholder="e.g. P09">
+
+                <label for="prodName">Product Name</label>
+                <input type="text" id="prodName" required>
+
+                <label for="prodCategory">Category</label>
+                <select id="prodCategory" required>
+                    <option value="Backpacks">Backpacks</option>
+                    <option value="Tote Bags">Tote Bags</option>
+                    <option value="Crossbody & Slings">Crossbody &amp; Slings</option>
+                    <option value="Handbags">Handbags</option>
+                    <option value="Travel & Duffels">Travel &amp; Duffels</option>
+                </select>
+
+                <label for="prodDesc">Description</label>
+                <textarea id="prodDesc" rows="2"></textarea>
+
+                <label for="prodPrice">Price (RM)</label>
+                <input type="number" id="prodPrice" step="0.01" min="0" required>
+
+                <label for="prodStock">Stock Quantity</label>
+                <input type="number" id="prodStock" step="1" min="0" required>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-sm" id="cancelProductBtn">Cancel</button>
+                    <button type="submit" class="btn-dark" id="saveProductBtn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

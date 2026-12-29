@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin_global_style.css">
+    <link rel="stylesheet" href="../css/admin_layout.css">
+    <link rel="stylesheet" href="../css/admin_components.css">
+    <link rel="stylesheet" href="../css/admin_orders.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="../js/admin_reports.js" defer></script>
+    <title>BAGus - Transaction Reports</title>
+    <style>
+        .report-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .period-btn { padding: 7px 14px; border: 1px solid #ccc; background: #fff; border-radius: 6px; cursor: pointer; font-weight: 500; }
+        .period-btn.active { background: #111; color: #fff; border-color: #111; }
+        .chart-card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        @media print { .sidebar, .topbar, .no-print { display: none !important; } .layout { display: block; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="../../img/logo.jpg" width="30" height="30" alt="BAGus Logo">
+            </div>
+            <p>ADMIN</p>
+        </div>
+        <div class="admin-profile">
+            <div class="admin-details">
+                <p>Admin Portal</p>
+                <p>BAGus Store</p>
+            </div>
+            <div class="profile-icon"><span></span></div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="admin_dashboard.html">Dashboard</a></li>
+                <li><a href="admin_orders.html">Orders</a></li>
+                <li><a href="admin_members.html">Members</a></li>
+                <li><a href="admin_products.html">Products</a></li>
+                <li class="active"><a href="admin_reports.html">Reports</a></li>
+            </ul>
+            <a href="../../client/php/logout.php">
+                <button type="button">Log Out</button>
+            </a>
+        </nav>
+
+        <section class="main-content">
+            <div class="report-toolbar">
+                <h1>Transaction Report</h1>
+                <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="period-btn active" data-period="daily">Daily</button>
+                    <button type="button" class="period-btn" data-period="weekly">Weekly</button>
+                    <button type="button" class="period-btn" data-period="monthly">Monthly</button>
+                    <button type="button" class="period-btn" onclick="window.print()">Print / Save as PDF</button>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <p id="reportMeta">Period: Daily</p>
+                <h2 id="reportTotalSales">RM0.00</h2>
+                <p id="reportTotalOrders">0 orders</p>
+            </div>
+
+            <section class="chart-card">
+                <canvas id="reportChart" height="90"></canvas>
+            </section>
+
+            <section class="orders">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PERIOD</th>
+                            <th>ORDERS</th>
+                            <th>TOTAL SALES (RM)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportTableBody">
+                        <tr><td colspan="3">Loading report...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

@@ -210,7 +210,7 @@ function renderProducts(products) {
         const num = String(parseInt(String(product.Product_ID).replace(/\D/g, ''), 10)).padStart(2, '0');
         img.src = `../../img/product/bag${num}.jpg`;
         img.alt = product.Product_Name;
-        img.onerror = () => { img.src = '../../img/bag.jpg'; }; // fallback
+        img.onerror = () => { img.onerror = null; img.src = '../../img/bag.jpg'; }; // fallback
 
         card.append(img,name, category, description, price, stock, addToCartBtn);
         productGrid.appendChild(card);

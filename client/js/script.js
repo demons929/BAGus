@@ -6,45 +6,47 @@ if (closeBtn) {
     });
 }
 
+function filterProducts(query) {
+    const q = String(query || '').trim().toLowerCase();
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+}
+
 const searchBox = document.querySelector('.search-box');
 const searchToggle = document.querySelector('.search-toggle');
 const searchInput = document.querySelector('.search-input');
 
-// Toggle pill open/close when clicking search icon
-searchToggle.addEventListener('click', () => {
-    searchBox.classList.toggle('active');
-    if (searchBox.classList.contains('active')) {
-        searchInput.focus();
-    } else {
-        searchInput.value = '';
-        filterProducts('');
-    }
-});
-
-// Close pill if user clicks outside of it
-document.addEventListener('click', (e) => {
-    if (!searchBox.contains(e.target)) {
-        searchBox.classList.remove('active');
-    }
-});
-
-// Filter product cards live as user types
-searchInput.addEventListener('input', () => {
-    const query = searchInput.value.trim().toLowerCase();
-    document.querySelectorAll('.product-card').forEach(card => {
-        card.style.display = card.textContent.toLowerCase().includes(query) ? '' : 'none';
-    });
-});
-
-// Submit search on Enter (redirects to shop page if no products are on current page)
-searchInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-        const query = searchInput.value.trim();
-        if (query && document.querySelectorAll('.product-card').length === 0) {
-            window.location.href = `shop.html?search=${encodeURIComponent(query)}`;
+if (searchBox && searchToggle && searchInput) {
+    searchToggle.addEventListener('click', () => {
+        searchBox.classList.toggle('active');
+        if (searchBox.classList.contains('active')) {
+            searchInput.focus();
+        } else {
+            searchInput.value = '';
+            filterProducts('');
         }
-    }
-});
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!searchBox.contains(e.target)) {
+            searchBox.classList.remove('active');
+        }
+    });
+
+    searchInput.addEventListener('input', () => {
+        filterProducts(searchInput.value);
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            const query = searchInput.value.trim();
+            if (query && document.querySelectorAll('.product-card').length === 0) {
+                window.location.href = `main.html?search=${encodeURIComponent(query)}`;
+            }
+        }
+    });
+}
 
 const profileBtn = document.getElementById('profileBtn');
 const profileDrawer = document.getElementById('profileDrawer');
@@ -61,7 +63,7 @@ function closeDrawer() {
     drawerOverlay.classList.remove('open');
 }
 
-if (profileBtn && profileDrawer && drawerOverlay) {
+if (profileBtn && profileDrawer && drawerOverlay && drawerCloseBtn) {
     profileBtn.addEventListener('click', openDrawer);
     drawerCloseBtn.addEventListener('click', closeDrawer);
     drawerOverlay.addEventListener('click', closeDrawer);
@@ -70,7 +72,6 @@ if (profileBtn && profileDrawer && drawerOverlay) {
     });
 }
 
-// Fetch dummy member profile from MySQL
 async function loadProfile() {
     const nameEl = document.getElementById('drawerUserName');
     const emailEl = document.getElementById('drawerUserEmail');

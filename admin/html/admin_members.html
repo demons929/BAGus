@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin_global_style.css">
+    <link rel="stylesheet" href="../css/admin_layout.css">
+    <link rel="stylesheet" href="../css/admin_components.css">
+    <link rel="stylesheet" href="../css/admin_orders.css?v=2">
+    <script src="../js/admin_members.js" defer></script>
+    <title>BAGus - Registered Members</title>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="../../img/logo.jpg" width="30" height="30" alt="BAGus Logo">
+            </div>
+            <p>ADMIN</p>
+        </div>
+        <div class="admin-profile">
+            <div class="admin-details">
+                <p>Admin Portal</p>
+                <p>BAGus Store</p>
+            </div>
+            <div class="profile-icon"><span></span></div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="admin_dashboard.html">Dashboard</a></li>
+                <li><a href="admin_orders.html">Orders</a></li>
+                <li class="active"><a href="admin_members.html">Members</a></li>
+                <li><a href="admin_products.html">Products</a></li>
+                <li><a href="admin_reports.html">Reports</a></li>
+            </ul>
+            <a href="../../client/php/logout.php">
+                <button type="button">Log Out</button>
+            </a>
+        </nav>
+
+        <section class="main-content">
+            <h1>Registered Members</h1>
+            <div class="order-summary" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <div>
+                    <p>Total Members</p>
+                    <h2 id="totalMembers">0</h2>
+                </div>
+                <input type="search" id="memberSearch" placeholder="Search name, username, or email..." style="padding:8px 12px;border:1px solid #ccc;border-radius:6px;min-width:240px;">
+            </div>
+
+            <section class="orders">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>USER ID</th>
+                            <th>FULL NAME</th>
+                            <th>USERNAME</th>
+                            <th>EMAIL</th>
+                            <th>PHONE</th>
+                            <th>GENDER</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTable">
+                        <tr><td colspan="6">Loading members...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

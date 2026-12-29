@@ -7,110 +7,93 @@
     <link rel="stylesheet" href="../css/admin_layout.css">
     <link rel="stylesheet" href="../css/admin_components.css">
     <link rel="stylesheet" href="../css/admin_dashboard.css">
-    <title>Bagus - Admin Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="../js/admin_dashboard.js" defer></script>
+    <title>BAGus - Admin Dashboard</title>
+    <style>
+        .chart-card { background: #fff; border-radius: 12px; padding: 20px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .chart-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+        .period-btn { padding: 6px 14px; border: 1px solid #ccc; background: #fff; border-radius: 6px; cursor: pointer; font-weight: 500; }
+        .period-btn.active { background: #111; color: #fff; border-color: #111; }
+    </style>
 </head>
-<!-- Main Content of Dashboard -->
 <body>
-    <!-- Header section -->
     <header class="topbar">
         <div class="brand">
-            <!-- Bagus Logo -->
             <div class="brand-logo">
-                <img src="../../img/logo.jpg" width="30" length="30">
+                <img src="../../img/logo.jpg" width="30" height="30" alt="BAGus Logo">
             </div>
-            <!-- Details -->
             <p>ADMIN</p>
         </div>
-       <div class="admin-profile">
+        <div class="admin-profile">
             <div class="admin-details">
-                <p>Hi, Jacky B</p>
-                <p>ADMIN00001</p>
+                <p>Admin Portal</p>
+                <p>BAGus Store</p>
             </div>
-            <!-- Profile Logo -->
-            <div class="profile-icon">
-                <span></span>
-            </div>
-       </div>
+            <div class="profile-icon"><span></span></div>
+        </div>
     </header>
- 
+
     <main class="layout">
         <nav class="sidebar">
             <ul>
-                <li class="active">
-                    <a href="admin_dashboard.html">
-                        <span class="nav-icon">[D]</span>
-                        Dashboard
-                    </a>
-                </li>
-                <li>
-                    <a href="admin_orders.html">
-                        <span class="nav-icon">[D]</span>
-                        Orders
-                    </a>
-                </li>
-                <li><a href="">
-                        <span class="nav-icon">[D]</span>
-                        Members
-                    </a>
-                </li>
-                <li><a href="admin_products.html">
-                        <span class="nav-icon">[D]</span>
-                        Products
-                    </a>
-                </li>
-                <li><a href="">
-                        <span class="nav-icon">[D]</span>
-                        Reports
-                    </a>
-                </li>
+                <li class="active"><a href="admin_dashboard.html">Dashboard</a></li>
+                <li><a href="admin_orders.html">Orders</a></li>
+                <li><a href="admin_members.html">Members</a></li>
+                <li><a href="admin_products.html">Products</a></li>
+                <li><a href="admin_reports.html">Reports</a></li>
             </ul>
             <a href="../../client/php/logout.php">
-            <button>
-                <span class="nav-icon">
-                    [D]
-                </span>
-                Log Out
-            </button>
+                <button type="button">Log Out</button>
             </a>
         </nav>
+
         <section class="main-content">
             <h1>Dashboard</h1>
             <section class="statistics">
                 <article class="stat-card">
                     <p>Total Orders</p>
-                    <p>128</p>
+                    <p id="statTotalOrders">0</p>
                 </article>
                 <article class="stat-card">
                     <p>Total Sales</p>
-                    <p>RM38,888</p>
+                    <p id="statTotalSales">RM0.00</p>
                 </article>
                 <article class="stat-card">
-                    <p>Registered Users</p>
-                    <p>1,235</p>
+                    <p>Registered Members</p>
+                    <p id="statTotalMembers">0</p>
                 </article>
             </section>
-            <section class="orders">
-            <table>
-                <thead>
-                    <tr>
-                    <th>ORDER NO.</th>
-                    <th>TOTAL (RM)</th>
-                    <th>STATUS</th>
-                    <th>ACTION</th>
-                    </tr>
-                </thead>
-               <tbody>
-                    <tr>
-                    <td>#BG10033440</td>
-                    <td>159.90</td>
-                    <td>Processing</td>
-                    <td>img icon</td>
-                </tr>
-               </tbody> 
-            </table>
-        </section>
+
+            <section class="chart-card">
+                <div class="chart-header">
+                    <h2>Sales Overview</h2>
+                    <div>
+                        <button type="button" class="period-btn active" data-period="daily">Daily</button>
+                        <button type="button" class="period-btn" data-period="weekly">Weekly</button>
+                        <button type="button" class="period-btn" data-period="monthly">Monthly</button>
+                    </div>
+                </div>
+                <canvas id="salesChart" height="90"></canvas>
+            </section>
+
+            <section class="orders" style="margin-top:20px;">
+                <h2>Recent Orders</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ORDER NO.</th>
+                            <th>DATE</th>
+                            <th>TOTAL (RM)</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentOrdersBody">
+                        <tr><td colspan="4">Loading recent orders...</td></tr>
+                    </tbody>
+                </table>
+            </section>
         </section>
     </main>
-
 </body>
 </html>
