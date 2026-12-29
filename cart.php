@@ -1,17 +1,4 @@
 <?php
-/* Before login */
-/* During login */
-/* After login */
-/* Logout */
-
-/* Before login (guest on index.html): Adding a bag saves it into $_SESSION['cart'][$productId] += $qty.
-
-During login (client/php/login.php): Because login.php calls session_regenerate_id(true) (and not session_destroy()), 
-everything in $_SESSION['cart'] is automatically kept when the guest becomes a member. Nothing gets overwritten.
-
-After login (member on main.html): Adding more bags increments/adds into the exact same $_SESSION['cart'].
-
-On logout: Destroying the session clears $_SESSION['cart'] automatically.*/
 
 declare(strict_types=1);
 session_start();
@@ -23,14 +10,29 @@ if (!isset($_SESSION['cart']) || !is_array($_SESSION['cart'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = $_POST['action'] ?? 'add';
     $productId = trim($_POST['product_id'] ?? '');
-    $qty = max(1, (int)($_POST['qty'] ?? 1));
+    $qty = (int)($_POST['qty'] ?? 1);
 
     if ($productId === '') {
         http_response_code(400);
         echo json_encode(['success' => false, 'message' => 'Missing product ID.']);
         exit;
     }
+
+    if ($action === 'remove') {
+        unset($_SESSION['cart'][$productId]);
+        echo json_encode(['success' => true, 'count' => array_sum($_SESSION['cart'])]);
+        exit;
+    }
+
+    if ($action === 'update' && $qty <= 0) {
+        unset($_SESSION['cart'][$productId]);
+        echo json_encode(['success' => true, 'count' => array_sum($_SESSION['cart'])]);
+        exit;
+    }
+
+    $qty = max(1 , $qty);
 
     $stmt = $conn->prepare('SELECT Product_ID, Stock_Quantity FROM product WHERE Product_ID = ? LIMIT 1');
     $stmt->bind_param('s', $productId);
@@ -44,7 +46,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $newQty = ($_SESSION['cart'][$productId] ?? 0) + $qty;
+    $newQty = ($action === 'update')
+        ? $qty
+        : ($_SESSION['cart'][$productId] ?? 0) + $qty;
     if ($newQty > (int)$product['Stock_Quantity']) {
         http_response_code(400);
         echo json_encode(['success' => false, 'message' => 'Not enough stock.']);
