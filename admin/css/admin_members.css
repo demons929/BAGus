@@ -1,0 +1,87 @@
+/* Members summary card */
+.member-summary {
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 20px;
+    width: 220px;
+}
+
+.member-summary h2 {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+
+/* Members table container */
+.members {
+    background-color: var(--secondary-text-color);
+    padding: 10px 20px;
+    overflow-x: auto;
+}
+
+
+/* Table styling */
+.members table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.members th,
+.members td {
+    text-align: left;
+    padding: 12px 10px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Table header */
+.members thead {
+    border-bottom: 1px solid var(--border-color);
+}
+
+
+/* Table row separators */
+.members tbody tr:not(:last-child) {
+    border-bottom: 1px solid rgba(33, 6, 7, 0.15);
+}
+
+
+/* Column widths */
+.members th:first-child,
+.members td:first-child {
+    width: 20%;
+}
+
+.members th:nth-child(2),
+.members td:nth-child(2) {
+    width: 30%;
+}
+
+.members th:nth-child(3),
+.members td:nth-child(3) {
+    width: 50%;
+}
+
+
+/* Responsive layout */
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 180px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .members {
+        padding: 8px;
+    }
+
+    .members table {
+        min-width: 560px;
+    }
+}

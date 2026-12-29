@@ -60,7 +60,7 @@
                 </li>
 
                 <li>
-                    <a href="">
+                    <a href="admin_members.html">
                         <span class="nav-icon">[D]</span>
                         Members
                     </a>
@@ -156,7 +156,7 @@
                 </div>
 
 
-                <button class="generate-btn">
+                <button class="generate-btn" id="generateReport">
                     Generate Report
                 </button>
 
@@ -172,7 +172,7 @@
 
                     <div>
                         <p>Total Orders</p>
-                        <h2>128</h2>
+                        <h2 id="totalOrders">0</h2>
                     </div>
 
                 </article>
@@ -184,7 +184,7 @@
 
                     <div>
                         <p>Total Sales</p>
-                        <h2>RM38,888.90</h2>
+                        <h2 id="totalSales">RM0.00</h2>
                     </div>
 
                 </article>
@@ -196,7 +196,7 @@
 
                     <div>
                         <p>Total Items Sold</p>
-                        <h2>RM138,888.90</h2>
+                        <h2 id="totalItemsSold">0</h2>
                     </div>
 
                 </article>
@@ -217,7 +217,7 @@
 
                         <!-- SVG Sales Chart -->
                         <svg viewBox="0 0 500 190"
-                             class="sales-chart">
+                             class="sales-chart" id="salesChart">
 
                             <!-- Horizontal Grid Lines -->
                             <line x1="45" y1="15" x2="480" y2="15"/>
@@ -312,7 +312,7 @@
 
                     <h2>Top Selling Product</h2>
 
-                    <div class="product-list">
+                    <div class="product-list" id="productList">
 
 
                         <!-- Product 1 -->
@@ -386,11 +386,11 @@
 
                     <div class="export-buttons">
 
-                        <button class="export-btn">
+                        <button class="export-btn" id="exportPDF">
                             [PDF] Export PDF
                         </button>
 
-                        <button class="export-btn">
+                        <button class="export-btn" id="exportCSV">
                             [CSV] Export CSV
                         </button>
 
@@ -417,7 +417,7 @@
                         </thead>
 
 
-                        <tbody>
+                        <tbody id="transactionTable">
 
                             <tr>
                                 <td>PD3344556677</td>
@@ -470,7 +470,13 @@
         </section>
 
     </main>
+    <!-- PDF libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.2/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Our JavaScript -->
     <script src="../js/admin_profile.js"></script>
+    <script src="../js/admin_reports.js"></script>
 
 </body>
 </html>

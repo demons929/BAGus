@@ -200,17 +200,17 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    flex: 0 0 210px;
+    flex: 0 0 250px;
     min-width: 0;
-    height: 110px;
-    padding: 8px;
+    height: 125px;
+    padding: 10px;
     background-color: #C9828D;
     border-radius: 7px;
 }
 
 .product-image{
-    width: 70px;
-    height: 90px;
+    width: 80px;
+    height: 105px;
     flex-shrink: 0;
     background-color: #F8F3F0;
     border: 3px solid #B47780;
@@ -229,13 +229,17 @@
 
 .product-details{
     min-width: 0;
+    flex: 1;
 }
 
 .product-name{
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 1px;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.4;
+    max-height: 28px;
     overflow: hidden;
     text-overflow: ellipsis;
 }
@@ -243,7 +247,7 @@
 .product-details h3{
     font-size: 23px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     white-space: nowrap;
     margin: 5px 0;
 }
