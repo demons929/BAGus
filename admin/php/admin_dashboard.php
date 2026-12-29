@@ -1,8 +1,15 @@
 <?php
+    session_start();
     header("Content-Type: application/json");
 
     require_once '../../connect.php';
 
+    // Check for authorization
+    if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'admin'){
+        http_response_code(401);
+        echo json_encode(['success' => false, 'message' => "Unauthorized"]);
+        exit;
+    }
     // 1. Total Orders
     $totalOrdersQuery = "
         SELECT COUNT(*) AS total_orders

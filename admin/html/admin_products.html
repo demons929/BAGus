@@ -16,15 +16,15 @@
         <div class="brand">
             <!-- Bagus Logo -->
             <div class="brand-logo">
-                <img src="../../img/logo.png" width="30" length="30">
+                <img src="../../img/logo.jpg" width="30" length="30">
             </div>
             <!-- Details -->
             <p>ADMIN</p>
         </div>
        <div class="admin-profile">
             <div class="admin-details">
-                <p>Hi, Jacky B</p>
-                <p>ADMIN00001</p>
+                <p id="adminName"></p>
+                <p id="adminID"></p>
             </div>
             <!-- Profile Logo -->
             <div class="profile-icon">
@@ -72,75 +72,25 @@
             </button>
         </nav>
         <section class="main-content">
-           <h1>Products (8)</h1>
+           <h1>Products (<span id="productCount">0</span>)</h1>
            <section class="products">
             <section class="button-rows">
-                <button class="active-button">All</button>
-                <button>Signature</button>
-                <button>New</button>
-                <button>Hot</button>
-                <button>$ Low - High</button>
+                <button class="active-button" data-category="all">All Categories</button>
+                <button data-category="Backpacks">Backpacks</button>
+                <button data-category="Crossbody & Slings">Crossbody & Slings</button>
+                <button data-category="Handbags">Handbags</button>
+                <button data-category="Tote Bags">Tote Bags</button>
+                <button data-category="Travel & Duffels">Travel & Duffels</button>
+                <button id="sortPrice">$ Low - High</button>
             </section>
-            <section class="product-card-container">
-                <div class="product-card">
-                    <img src="../../img/bag.jpg" alt="bag">
-                    <div class="product-card-details">
-                        <h3>BAGUS Celeste</h3>
-                        <p>Signature</p>
-                        <div class="more-options">
-                            <h3>RM159.90</h3>
-                            <span>[T]</span>
-                        </div>
-                    </div>
-                </div>
-                 <div class="product-card">
-                    <img src="../../img/bag.jpg" alt="bag">
-                    <div class="product-card-details">
-                        <h3>BAGUS Celeste</h3>
-                        <p>Signature</p>
-                        <div class="more-options">
-                            <h3>RM159.90</h3>
-                            <span>[T]</span>
-                        </div>
-                    </div>
-                </div>
-                 <div class="product-card">
-                    <img src="../../img/bag.jpg" alt="bag">
-                    <div class="product-card-details">
-                        <h3>BAGUS Celeste</h3>
-                        <p>Signature</p>
-                        <div class="more-options">
-                            <h3>RM159.90</h3>
-                            <span>[T]</span>
-                        </div>
-                    </div>
-                </div>
-                 <div class="product-card">
-                    <img src="../../img/bag.jpg" alt="bag">
-                    <div class="product-card-details">
-                        <h3>BAGUS Celeste</h3>
-                        <p>Signature</p>
-                        <div class="more-options">
-                            <h3>RM159.90</h3>
-                            <span>[T]</span>
-                        </div>
-                    </div>
-                </div>
-                 <div class="product-card">
-                    <img src="../../img/bag.jpg" alt="bag">
-                    <div class="product-card-details">
-                        <h3>BAGUS Celeste</h3>
-                        <p>Signature</p>
-                        <div class="more-options">
-                            <h3>RM159.90</h3>
-                            <span>[T]</span>
-                        </div>
-                    </div>
-                </div>
+            <section class="product-card-container" id="productContainer">
+                <!-- Products are loaded here -->
+                
             </section>
         </section>
         </section>
     </main>
-
+    <script src="../js/admin_profile.js"></script>
+    <script src="../js/admin_products.js"></script>
 </body>
 </html>
