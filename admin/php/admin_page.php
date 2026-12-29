@@ -30,7 +30,7 @@ try{
         "orders" => $orders
     ]);
 
-}catch (PDOException $e){
+}catch (mysqli_sql_exception $e){
 
     http_response_code(500);
 

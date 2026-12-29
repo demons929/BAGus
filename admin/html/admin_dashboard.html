@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="../css/admin_global_style.css">
     <link rel="stylesheet" href="../css/admin_layout.css">
     <link rel="stylesheet" href="../css/admin_components.css">
-    <link rel="stylesheet" href="../css/admin_dashboard.css">
+    <link rel="stylesheet" href="../css/admin_dashboard.css?v2">
     <title>Bagus - Admin Dashboard</title>
 </head>
 <!-- Main Content of Dashboard -->
@@ -23,8 +23,8 @@
         </div>
        <div class="admin-profile">
             <div class="admin-details">
-                <p>Hi, Jacky B</p>
-                <p>ADMIN00001</p>
+                <p id="adminName"></p>
+                <p id="adminID"></p>
             </div>
             <!-- Profile Logo -->
             <div class="profile-icon">
@@ -48,7 +48,7 @@
                         Orders
                     </a>
                 </li>
-                <li><a href="">
+                <li><a href="admin_members.html">
                         <span class="nav-icon">[D]</span>
                         Members
                     </a>
@@ -58,7 +58,7 @@
                         Products
                     </a>
                 </li>
-                <li><a href="">
+                <li><a href="admin_reports.html">
                         <span class="nav-icon">[D]</span>
                         Reports
                     </a>
@@ -78,15 +78,15 @@
             <section class="statistics">
                 <article class="stat-card">
                     <p>Total Orders</p>
-                    <p>128</p>
+                    <p id="totalOrders">0</p>
                 </article>
                 <article class="stat-card">
                     <p>Total Sales</p>
-                    <p>RM38,888</p>
+                    <p id="totalSales">RM0.00</p>
                 </article>
                 <article class="stat-card">
                     <p>Registered Users</p>
-                    <p>1,235</p>
+                    <p id="registeredUsers">0</p>
                 </article>
             </section>
             <section class="orders">
@@ -99,7 +99,7 @@
                     <th>ACTION</th>
                     </tr>
                 </thead>
-               <tbody>
+               <tbody id="orderTable">
                     <tr>
                     <td>#BG10033440</td>
                     <td>159.90</td>
@@ -111,6 +111,8 @@
         </section>
         </section>
     </main>
-
+    <script src="../js/admin_profile.js"></script>
+    <script src="../js/admin_status.js"></script>
+    <script src="../js/admin_dashboard.js"></script>
 </body>
 </html>

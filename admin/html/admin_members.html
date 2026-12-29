@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/admin_global_style.css">
+    <link rel="stylesheet" href="../css/admin_layout.css">
+    <link rel="stylesheet" href="../css/admin_components.css">
+    <link rel="stylesheet" href="../css/admin_members.css">
+
+    <title>Bagus - Members</title>
+</head>
+<body>
+
+    <!-- Header section -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="../../img/logo.jpg"
+                     width="30"
+                     height="30"
+                     alt="Bagus logo">
+            </div>
+            <p>ADMIN</p>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-details">
+                <p id="adminName"></p>
+                <p id="adminID"></p>
+            </div>
+
+            <div class="profile-icon">
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+
+        <!-- Sidebar navigation -->
+        <nav class="sidebar">
+            <ul>
+                <li>
+                    <a href="admin_dashboard.html">
+                        <span class="nav-icon">[D]</span>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="admin_orders.html">
+                        <span class="nav-icon">[D]</span>
+                        Orders
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="admin_members.html">
+                        <span class="nav-icon">[D]</span>
+                        Members
+                    </a>
+                </li>
+
+                <li>
+                    <a href="admin_products.html">
+                        <span class="nav-icon">[D]</span>
+                        Products
+                    </a>
+                </li>
+
+                <li>
+                    <a href="admin_reports.html">
+                        <span class="nav-icon">[D]</span>
+                        Reports
+                    </a>
+                </li>
+            </ul>
+
+            <button type="button">
+                <span class="nav-icon">[D]</span>
+                Log Out
+            </button>
+        </nav>
+
+        <!-- Main content -->
+        <section class="main-content">
+
+            <h1>Members</h1>
+
+            <!-- Total members -->
+            <div class="member-summary">
+                <p>Total Members</p>
+                <h2 id="totalMembers">0</h2>
+            </div>
+
+            <!-- Members table -->
+            <section class="members">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">USER ID</th>
+                            <th scope="col">USERNAME</th>
+                            <th scope="col">EMAIL</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="memberTable">
+                        <tr>
+                            <td colspan="3">
+                                Loading members...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </section>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="../js/admin_profile.js"></script>
+    <script src="../js/admin_members.js"></script>
+
+</body>
+</html>
