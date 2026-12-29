@@ -7,6 +7,11 @@ $sortDir  = (isset($_GET['sort']) && strtolower($_GET['sort']) === 'desc') ? 'DE
 
 // 1. Fetch distinct categories
 $catResult = $conn->query("SELECT DISTINCT Product_Category FROM product ORDER BY Product_Category ASC");
+if (!$catResult) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Failed to load categories.']);
+    exit;
+}
 $categories = [];
 while ($row = $catResult->fetch_assoc()) {
     $categories[] = $row['Product_Category'];

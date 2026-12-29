@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAGUS Checkout</title>
+    <link rel="stylesheet" href="../css/client_global_style.css">
+    <link rel="stylesheet" href="../css/client_checkout.css">
+</head>
+
+<body>
+
+    <main class="checkout-container">
+
+        <button type="button" class="close-btn" aria-label="Close checkout">
+            &times;
+        </button>
+
+        <section class="checkout-details">
+            <h1>Checkout</h1>
+            <section class="product-section">
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="order-items">
+                    </tbody>
+                </table>
+
+            </section>
+
+            <section class="delivery-section">
+
+                <h2>Delivery Method</h2>
+
+                <div class="delivery-address">
+
+                    <div class="address-info">
+                        <span class="location-icon">📍</span>
+
+                        <p id="delivery-address">
+                            Address will be displayed here
+                        </p>
+                    </div>
+
+                    <button href="../html/profile.html" type="button" class="change-address">
+                        Change
+                    </button>
+
+                </div>
+
+                <div class="delivery-options">
+
+                    <label class="delivery-option">
+
+                        <input
+                            type="radio"
+                            name="delivery"
+                            value="standard"
+                            checked
+                        >
+
+                        <span class="delivery-icon">🚚</span>
+
+                        <div class="delivery-info">
+                            <h3>Standard Delivery</h3>
+                            <p>7–14 days delivery period*</p>
+                            <span class="free-label">FREE</span>
+                        </div>
+
+                    </label>
+
+                    <label class="delivery-option">
+
+                        <input
+                            type="radio"
+                            name="delivery"
+                            value="express"
+                        >
+
+                        <span class="delivery-icon">🚚</span>
+
+                        <div class="delivery-info">
+                            <h3>Express Delivery</h3>
+                            <p>2–3 days delivery period*</p>
+                            <p>Extra charge may apply*</p>
+                        </div>
+
+                    </label>
+
+                </div>
+
+                <div class="return-policy">
+
+                    <p>
+                        ⓘ Return available within 30 days of order
+                    </p>
+
+                    <a href="#">Learn More</a>
+
+                </div>
+
+            </section>
+
+        </section>
+        <aside class="order-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-item">
+                <span>Subtotal</span>
+                <span id="order-subtotal">RM0.00</span>
+            </div>
+
+            <div class="summary-item">
+                <span>Delivery</span>
+                <span id="delivery-fee">FREE</span>
+            </div>
+
+            <hr>
+
+            <div class="summary-total">
+                <h3>Total</h3>
+                <span id="order-total">RM0.00</span>
+            </div>
+
+            <section class="payment-section">
+
+                <h3>Pay via:</h3>
+
+                <div class="payment-methods">
+
+                    <button
+                        type="button"
+                        class="payment-button"
+                        data-payment="FPX"
+                    >
+                        FPX
+                    </button>
+
+                    <button
+                        type="button"
+                        class="payment-button"
+                        data-payment="E-wallet"
+                    >
+                        E-Wallet
+                    </button>
+
+                    <button
+                        type="button"
+                        class="payment-button"
+                        data-payment="card"
+                    >
+                        Credit/Debit Card
+                    </button>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+    <script src="../js/checkout.js"></script>
+
+</body>
+</html>

@@ -78,7 +78,7 @@ async function loadProfile() {
     if (!nameEl || !emailEl || !phoneEl) return;
 
     try {
-        const res = await fetch('/BAGus/client/php/profile.php');
+        const res = await fetch('../php/profile.php');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const user = await res.json();
 

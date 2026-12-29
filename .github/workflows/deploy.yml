@@ -27,4 +27,4 @@ jobs:
             **/node_modules/**
             **/*.sql
             **/README.md
-            **/db_connect.php
+            **/connect.php

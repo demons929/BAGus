@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | BAGUS</title>
+
+    <link rel="stylesheet" href="../css/client_global_style.css">
+    <link rel="stylesheet" href="../css/payment_success.css">
+</head>
+<body>
+
+    <main class="success-container">
+
+        <div class="brand-logo">B<span>J</span></div>
+
+        <div class="success-icon">•</div>
+
+        <h1>Order Placed Successfully</h1>
+        <p class="success-message">
+            Thank you! Your order has been confirmed.
+        </p>
+
+        <section class="order-summary">
+
+            <div class="summary-item">
+                <span>Order Number</span>
+                <strong id="order-number">-</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Order Date</span>
+                <strong id="order-date">-</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Total Amount</span>
+                <strong class="total-paid" id="total-paid">RM0.00</strong>
+            </div>
+
+        </section>
+
+        <section class="ordered-products">
+            <div id="product-list"></div>
+        </section>
+
+        <div class="delivery-information">
+
+            <div class="delivery-item">
+                <span class="delivery-icon">🚚</span>
+                <div>
+                    <strong>Estimated Delivery</strong>
+                    <p id="delivery-method">Standard Delivery</p>
+                </div>
+            </div>
+
+            <div class="delivery-item">
+                <span class="delivery-icon">📍</span>
+                <div>
+                    <strong>Deliver To</strong>
+                    <p id="delivery-address">Your delivery address</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="home-button" onclick="goHome()">
+            Back to Main Page
+        </button>
+
+    </main>
+
+    <script src="../js/payment_success.js"></script>
+</body>
+</html>
