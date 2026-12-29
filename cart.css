@@ -76,6 +76,53 @@
     color: #7a2127;
 }
 
+.cart-qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.qty-btn {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #111;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.qty-btn:hover {
+    background: #f3f3f3;
+    outline: none;
+}
+
+.cart-remove-btn {
+    width: auto;
+    height: auto;
+    margin: 0 0 0 6px;
+    padding: 2px 4px;
+    border: none;
+    background: none;
+    color: #c62828;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.cart-remove-btn:hover {
+    background: none;
+    outline: none;
+}
+
 .drawer-top {
     display: flex;
     justify-content: flex-end;
