@@ -74,11 +74,32 @@
 }
 
 .sidebar button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
     height: 60px;
+    padding: 12px 30px;
+    box-sizing: border-box;
+
     margin-top: auto;
     background-color: var(--primary-color);
     color: var(--secondary-text-color);
     border: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.sidebar > a{
+    display: block;
+    width: 100%;
+    margin-top: auto;
+}
+
+.sidebar > a button{
+    width: 100%;
 }
 
 .sidebar ul{
