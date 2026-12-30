@@ -2,7 +2,7 @@ const CART_URL = '../../cart.php';
 const IMAGE_PATH = '../../img/product/';
 
 // Set the express delivery fee when decided.
-const EXPRESS_DELIVERY_FEE = 0;
+const EXPRESS_DELIVERY_FEE = 20;
 
 let cartItems = [];
 let selectedDelivery = 'standard';
@@ -11,6 +11,25 @@ const orderItems = document.getElementById('order-items');
 const subtotalElement = document.getElementById('order-subtotal');
 const deliveryElement = document.getElementById('delivery-fee');
 const totalElement = document.getElementById('order-total');
+
+async function loadDeliveryAddress() {
+    try {
+        const response = await fetch('../php/profile.php');
+        const data = await response.json();
+
+        if (!response.ok || !data) {
+            throw new Error('Unable to retrieve address.');
+        }
+
+        document.getElementById('delivery-address').textContent =
+            data.Address || 'Please update your delivery address.';
+
+    } catch (error) {
+        console.error('Address loading error:', error);
+    }
+}
+
+loadDeliveryAddress();
 
 async function loadCheckoutCart() {
     try {
@@ -150,29 +169,41 @@ deliveryOptions.forEach(option => {
 
 });
 
-const paymentButtons = document.querySelectorAll(
-    '.payment-button'
-);
+let selectedPayment = '';
+
+const paymentButtons = document.querySelectorAll('.payment-button');
 
 paymentButtons.forEach(button => {
+    button.addEventListener('click', async () => {
 
-    button.addEventListener('click', () => {
-
-        paymentButtons.forEach(btn => {
-            btn.classList.remove('selected');
-        });
-
-        button.classList.add('selected');
-
-        console.log(
-            'Selected payment method:',
-            button.dataset.payment
+        // Select payment method
+        paymentButtons.forEach(btn =>
+            btn.classList.remove('selected')
         );
 
+        button.classList.add('selected');
+        selectedPayment = button.dataset.payment;
+
+        // Calculate total
+        const subtotal = cartItems.reduce(
+            (sum, item) => sum + Number(item.subtotal), 0
+        );
+
+        const deliveryFee =
+            selectedDelivery === 'express' ? EXPRESS_DELIVERY_FEE : 0;
+
+        const total = subtotal + deliveryFee;
+
+        // Confirm dummy payment
+        const confirmed = confirm(
+            `Confirm payment of RM${total.toFixed(2)} via ${selectedPayment}?`
+        );
+
+        if (confirmed) {
+            await placeOrder();
+        }
     });
-
 });
-
 const closeButton = document.querySelector('.close-btn');
 
 if (closeButton) {
@@ -187,3 +218,47 @@ function formatPrice(amount) {
 }
 
 loadCheckoutCart();
+
+async function placeOrder() {
+
+    try {
+        const response = await fetch('../php/checkout.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                payment_method: selectedPayment,
+                delivery_method: selectedDelivery
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            alert(data.message || 'Unable to place order.');
+            return;
+        }
+
+        // Save order details for payment success page
+        sessionStorage.setItem('completedOrder', JSON.stringify({
+            order_id: data.order_id,
+            order_date: data.order_date,
+            total: data.total,
+            delivery_method: selectedDelivery,
+            delivery_address: data.delivery_address
+        }));
+
+        sessionStorage.setItem(
+            'completedOrderItems',
+            JSON.stringify(cartItems)
+        );
+
+        // Redirect to success page
+        window.location.href = 'payment-success.html';
+
+    } catch (error) {
+    console.error('Checkout error:', error);
+    alert('Checkout error: ' + error.message);
+    }
+}

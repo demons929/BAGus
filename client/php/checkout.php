@@ -21,7 +21,7 @@ function respond(int $status, array $data): void
 // 1. Check customer login
 // --------------------------------------------------
 
-$userId = $_SESSION['User_ID'] ?? null;
+$userId = $_SESSION['user_id'] ?? null;
 
 if (!$userId) {
     respond(401, [
@@ -59,11 +59,8 @@ if (!is_array($input)) {
 $paymentMethod = $input['payment_method'] ?? '';
 
 $allowedMethods = [
-    'Credit Card',
-    'Debit Card',
-    'GrabPay',
-    'Boost',
-    'Touch n Go',
+    'Credit/Debit Card',
+    "E-Wallet",
     'FPX'
 ];
 
@@ -87,14 +84,7 @@ if (!in_array($deliveryMethod, ['standard', 'express'], true)) {
     ]);
 }
 
-// Both delivery options are currently free.
-// Update these values when delivery fees are decided.
-$deliveryFee = 0.00;
-
-if ($deliveryMethod === 'express') {
-    $deliveryFee = 0.00;
-}
-
+$deliveryFee = ($deliveryMethod === 'express') ? 20.00 : 0.00;
 // --------------------------------------------------
 // 5. Create order
 // --------------------------------------------------
@@ -106,11 +96,14 @@ try {
     $conn->begin_transaction();
     $transactionStarted = true;
 
-    // Confirm that the user is a registered member.
+    // --------------------------------------------------
+    // 5.1 Retrieve customer details and delivery address
+    // --------------------------------------------------
+
     $stmt = $conn->prepare(
-        "SELECT User_ID
+        "SELECT user_id, Member_Address
          FROM member
-         WHERE User_ID = ?
+         WHERE user_id = ?
          LIMIT 1"
     );
 
@@ -122,6 +115,14 @@ try {
 
     if (!$member) {
         throw new Exception('Customer account not found.');
+    }
+
+    $deliveryAddress = trim($member['Member_Address'] ?? '');
+
+    if ($deliveryAddress === '') {
+        throw new Exception(
+            'Please update your delivery address before placing an order.'
+        );
     }
 
     // --------------------------------------------------
@@ -144,7 +145,7 @@ try {
 
         $quantity = (int)$quantity;
 
-        // Lock the product record during checkout.
+        // Lock product record during checkout.
         $stmt = $conn->prepare(
             "SELECT Product_ID,
                     Product_Name,
@@ -201,7 +202,7 @@ try {
     $paymentDate = date('Y-m-d');
 
     $orderStatus = 'Pending';
-    $paymentStatus = 'Pending';
+    $paymentStatus = 'Paid';
 
     // --------------------------------------------------
     // 8. Insert order into orders table
@@ -209,18 +210,19 @@ try {
 
     $stmt = $conn->prepare(
         "INSERT INTO orders
-         (Order_ID, User_ID, Order_Date,
-          Order_Status, Total_Amount)
-         VALUES (?, ?, ?, ?, ?)"
+         (Order_ID, user_id, Order_Date,
+          Order_Status, Total_Amount, Delivery_Address)
+         VALUES (?, ?, ?, ?, ?, ?)"
     );
 
     $stmt->bind_param(
-        'ssssd',
+        'ssssds',
         $orderId,
         $userId,
         $orderDate,
         $orderStatus,
-        $totalAmount
+        $totalAmount,
+        $deliveryAddress
     );
 
     $stmt->execute();
@@ -319,6 +321,9 @@ try {
         'message' => 'Order placed successfully.',
         'order_id' => $orderId,
         'payment_id' => $paymentId,
+        'order_date' => date('d M Y'),
+        'delivery_address' => $deliveryAddress,
+        'delivery_method' => $deliveryMethod,
         'total' => number_format($totalAmount, 2, '.', ''),
         'payment_method' => $paymentMethod,
         'payment_status' => $paymentStatus
@@ -330,11 +335,10 @@ try {
         $conn->rollback();
     }
 
-    // Keep technical errors in the server log.
     error_log('Checkout error: ' . $e->getMessage());
 
-    respond(400, [
+    respond(500, [
         'success' => false,
-        'message' => 'Unable to place your order. Please try again.'
+        'message' => $e->getMessage()
     ]);
 }
