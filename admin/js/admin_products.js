@@ -3,6 +3,34 @@ let allProducts = [];
 let selectedCategory = "all";
 let ascending = true;
 
+const productImages = {
+    "P001": "../../img/product/bag01.jpg",
+    "P002": "../../img/product/bag02.jpg",
+    "P003": "../../img/product/bag03.jpg",
+    "P004": "../../img/product/bag04.jpg",
+    "P005": "../../img/product/bag05.jpg",
+    "P006": "../../img/product/bag06.jpg",
+    "P007": "../../img/product/bag07.jpg",
+    "P008": "../../img/product/bag08.jpg",
+    "P009": "../../img/product/bag09.jpg",
+    "P010": "../../img/product/bag10.jpg",
+    "P011": "../../img/product/bag11.jpg",
+    "P012": "../../img/product/bag12.jpg",
+    "P013": "../../img/product/bag13.jpg",
+    "P014": "../../img/product/bag14.jpg",
+    "P015": "../../img/product/bag15.jpg",
+    "P016": "../../img/product/bag16.jpg",
+    "P017": "../../img/product/bag17.jpg",
+    "P018": "../../img/product/bag18.jpg",
+    "P019": "../../img/product/bag19.jpg",
+    "P020": "../../img/product/bag20.jpg",
+    "P021": "../../img/product/bag21.jpg",
+    "P022": "../../img/product/bag22.jpg",
+    "P023": "../../img/product/bag23.jpg",
+    "P024": "../../img/product/bag24.jpg",
+    "P025": "../../img/product/bag25.jpg"
+};
+
 async function loadProducts(){
     try{
         const response = await fetch("../php/admin_products.php");
@@ -27,11 +55,13 @@ function displayProducts(products){
 
     products.forEach(product => {
 
+
         const card = document.createElement("div");
         card.classList.add("product-card");
 
         card.innerHTML = `
-            <img src="../../img/bag.jpg" alt="bag">
+           <img src="${productImages[product.Product_ID] || '../../img/bag.jpg'}"
+                alt="${product.Product_Name}">
 
             <div class="product-card-details">
                 <h3>${product.Product_Name}</h3>
@@ -46,7 +76,7 @@ function displayProducts(products){
                 <p>Stock: ${product.Stock_Quantity}</p>
             </div>
         `;
-
+       
         productContainer.appendChild(card);
     });
 
