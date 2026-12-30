@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../css/admin_global_style.css">
     <link rel="stylesheet" href="../css/admin_layout.css">
     <link rel="stylesheet" href="../css/admin_components.css">
@@ -74,7 +75,13 @@
             </a>
         </nav>
         <section class="main-content">
-           <h1>Products (<span id="productCount">0</span>)</h1>
+           <div class="product-header">
+                <h1>Products (<span id="productCount">0</span>)</h1>
+
+                <button id="addProductBtn" type="button">
+                    + Add Product
+                </button>
+            </div>
            <section class="products">
             <section class="button-rows">
                 <button class="active-button" data-category="all">All Categories</button>
@@ -89,6 +96,158 @@
                 <!-- Products are loaded here -->
                 
             </section>
+            <!-- Add Product Popup -->
+            <div class="modal" id="addProductModal">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h2>Add New Product</h2>
+                        <button type="button" id="closeModal">&times;</button>
+                    </div>
+
+                    <form id="addProductForm">
+
+                        <div class="form-group">
+                            <label for="productID">Product ID</label>
+                            <input
+                                type="text"
+                                id="productID"
+                                placeholder="e.g. P026"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productName">Product Name</label>
+                            <input
+                                type="text"
+                                id="productName"
+                                placeholder="Enter product name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productCategory">Category</label>
+                            <select id="productCategory" required>
+                                <option value="">Select category</option>
+                                <option value="Backpacks">Backpacks</option>
+                                <option value="Crossbody & Slings">Crossbody & Slings</option>
+                                <option value="Handbags">Handbags</option>
+                                <option value="Tote Bags">Tote Bags</option>
+                                <option value="Travel & Duffels">Travel & Duffels</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productDescription">Description</label>
+                            <textarea
+                                id="productDescription"
+                                placeholder="Enter product description"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productPrice">Price (RM)</label>
+                            <input
+                                type="number"
+                                id="productPrice"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productStock">Stock Quantity</label>
+                            <input
+                                type="number"
+                                id="productStock"
+                                min="0"
+                                step="1"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="cancelAddProduct">
+                                Cancel
+                            </button>
+
+                            <button type="submit" id="saveProductBtn">
+                                Add Product
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+            <!-- Edit Product Popup -->
+            <div class="modal" id="editProductModal">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h2>Edit Product</h2>
+                        <button type="button" id="closeEditModal">&times;</button>
+                    </div>
+
+                    <form id="editProductForm">
+
+                        <div class="form-group">
+                            <label for="editProductID">Product ID</label>
+                            <input type="text" id="editProductID" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editProductName">Product Name</label>
+                            <input type="text" id="editProductName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editProductCategory">Category</label>
+                            <select id="editProductCategory" required>
+                                <option value="Backpacks">Backpacks</option>
+                                <option value="Crossbody & Slings">Crossbody & Slings</option>
+                                <option value="Handbags">Handbags</option>
+                                <option value="Tote Bags">Tote Bags</option>
+                                <option value="Travel & Duffels">Travel & Duffels</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editProductDescription">Description</label>
+                            <textarea id="editProductDescription" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editProductPrice">Price (RM)</label>
+                            <input type="number" id="editProductPrice"
+                                min="0.01" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editProductStock">Stock Quantity</label>
+                            <input type="number" id="editProductStock"
+                                min="0" step="1" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="cancelEditProduct">
+                                Cancel
+                            </button>
+
+                            <button type="submit" id="updateProductBtn">
+                                Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+        </div>
         </section>
         </section>
     </main>
