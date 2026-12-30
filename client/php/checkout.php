@@ -5,6 +5,7 @@ session_start();
 header('Content-Type: application/json');
 
 require_once __DIR__ . '/../../connect.php';
+require_once __DIR__ . '/../../email_config.php';
 
 /**
  * Return a JSON response and stop execution.
@@ -99,13 +100,14 @@ try {
     // Fetch member + email + address for receipt and email notification
     $stmt = $conn->prepare(
         "SELECT u.User_ID, u.Username, u.Email, m.Member_Address
-         FROM `user` u
-         JOIN member m ON m.User_ID = u.User_ID
-         WHERE u.User_ID = ?
-         LIMIT 1"
+        FROM `user` u
+        JOIN `member` m ON u.User_ID = m.User_ID
+        WHERE u.User_ID = ?
+        LIMIT 1"
     );
     $stmt->bind_param('s', $userId);
     $stmt->execute();
+
     $member = $stmt->get_result()->fetch_assoc();
     $stmt->close();
 
@@ -251,32 +253,28 @@ try {
     // 12. Send email notification (best-effort)
     // --------------------------------------------------
     $emailSent = false;
-    $recipientEmail = trim((string)($member['Email'] ?? ''));
-    if ($recipientEmail !== '' && filter_var($recipientEmail, FILTER_VALIDATE_EMAIL)) {
-        $subject = "BAGus Order Confirmation - {$orderId}";
-        $lines = [
-            "Hi {$member['Username']},",
-            "",
-            "Thank you for shopping with BAGus! Your order has been confirmed.",
-            "Order ID: {$orderId}",
-            "Payment ID: {$paymentId}",
-            "Order Date: {$orderDate}",
-            "Payment Method: {$paymentMethod} ({$paymentStatus})",
-            "Delivery Method: " . ($deliveryMethod === 'express' ? 'Express Delivery' : 'Standard Delivery'),
-            "Delivery Address: " . ($deliveryAddress !== '' ? $deliveryAddress : 'Not provided'),
-            "",
-            "Items:"
-        ];
-        foreach ($receiptItems as $ri) {
-            $lines[] = sprintf("- %s x%d (RM%.2f)", $ri['name'], $ri['qty'], $ri['subtotal']);
-        }
-        $lines[] = "";
-        $lines[] = sprintf("Total Paid: RM%.2f", $totalAmount);
-        $lines[] = "";
-        $lines[] = "Note: This is a simulated (dummy) transaction for the BAGus prototype.";
 
-        $headers = "From: no-reply@bagus.local\r\nContent-Type: text/plain; charset=UTF-8";
-        $emailSent = @mail($recipientEmail, $subject, implode("\r\n", $lines), $headers);
+    $recipientEmail = trim((string)($member['Email'] ?? ''));
+
+    if ($recipientEmail !== '' && filter_var($recipientEmail, FILTER_VALIDATE_EMAIL)) {
+
+        $deliveryLabel = ($deliveryMethod === 'express')
+            ? 'Express Delivery'
+            : 'Standard Delivery';
+
+        $emailSent = sendOrderConfirmationEmail(
+            $recipientEmail,
+            (string)$member['Username'],
+            $orderId,
+            $paymentId,
+            $orderDate,
+            $paymentMethod,
+            $paymentStatus,
+            $deliveryLabel,
+            $deliveryAddress,
+            $receiptItems,
+            $totalAmount
+        );
     }
 
     respond(200, [
