@@ -1,29 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Confirmation | BAGUS</title>
+    <title>Order Confirmation | BAGus</title>
 
     <link rel="stylesheet" href="../css/client_global_style.css">
     <link rel="stylesheet" href="../css/payment_success.css">
+    <script src="../js/payment_success.js" defer></script>
 </head>
 <body>
 
     <main class="success-container">
 
-        <div class="brand-logo">B<span>J</span></div>
+        <img class="payment-logo" src="../../img/logo2.jpg" alt="BAGus Logo">
 
-        <div class="success-icon">•</div>
+        <div class="success-icon">✓</div>
 
         <h1>Order Placed Successfully</h1>
         <p class="success-message">
-            Thank you! Your order has been confirmed.
+            Thank you! Your order receipt is ready below.
         </p>
 
         <section class="order-summary">
-
             <div class="summary-item">
                 <span>Order Number</span>
                 <strong id="order-number">-</strong>
@@ -35,10 +34,14 @@
             </div>
 
             <div class="summary-item">
+                <span>Payment Method</span>
+                <strong id="payment-method">-</strong>
+            </div>
+
+            <div class="summary-item">
                 <span>Total Amount</span>
                 <strong class="total-paid" id="total-paid">RM0.00</strong>
             </div>
-
         </section>
 
         <section class="ordered-products">
@@ -46,9 +49,7 @@
         </section>
 
         <div class="delivery-information">
-
             <div class="delivery-item">
-                <span class="delivery-icon"></span>
                 <div>
                     <strong>Estimated Delivery</strong>
                     <p id="delivery-method">Standard Delivery</p>
@@ -56,21 +57,22 @@
             </div>
 
             <div class="delivery-item">
-                <span class="delivery-icon">📍</span>
                 <div>
                     <strong>Deliver To</strong>
                     <p id="delivery-address">Your delivery address</p>
                 </div>
             </div>
-
         </div>
 
-        <button class="home-button" onclick="goHome()">
-            Back to Main Page
-        </button>
+        <div class="receipt-actions">
+            <button type="button" class="home-button" onclick="window.print()">
+                Print / Save as PDF
+            </button>
+            <button type="button" class="home-button" onclick="goHome()">
+                Back to Shop
+            </button>
+        </div>
 
     </main>
-
-    <script src="../js/payment_success.js"></script>
 </body>
 </html>

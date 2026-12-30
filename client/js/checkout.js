@@ -170,40 +170,63 @@ deliveryOptions.forEach(option => {
 });
 
 let selectedPayment = '';
+let isProcessing = false;
 
 const paymentButtons = document.querySelectorAll('.payment-button');
+const checkoutError = document.getElementById('checkout-error');
 
 paymentButtons.forEach(button => {
+
     button.addEventListener('click', async () => {
 
-        // Select payment method
-        paymentButtons.forEach(btn =>
-            btn.classList.remove('selected')
-        );
+        if (isProcessing) return;
 
-        button.classList.add('selected');
+        // Get selected payment method
         selectedPayment = button.dataset.payment;
 
-        // Calculate total
+        // Calculate order total
         const subtotal = cartItems.reduce(
             (sum, item) => sum + Number(item.subtotal), 0
         );
 
         const deliveryFee =
-            selectedDelivery === 'express' ? EXPRESS_DELIVERY_FEE : 0;
+            selectedDelivery === 'express'
+                ? EXPRESS_DELIVERY_FEE
+                : 0;
 
         const total = subtotal + deliveryFee;
 
-        // Confirm dummy payment
+        // Confirmation popup
         const confirmed = confirm(
-            `Confirm payment of RM${total.toFixed(2)} via ${selectedPayment}?`
+            `Confirm your dummy payment?\n\n` +
+            `Payment Method: ${selectedPayment}\n` +
+            `Total Amount: RM${total.toFixed(2)}\n\n` +
+            `This is a simulated transaction.`
         );
 
-        if (confirmed) {
-            await placeOrder();
-        }
+        if (!confirmed) return;
+
+        // Prevent duplicate submissions
+        isProcessing = true;
+
+        paymentButtons.forEach(btn => {
+            btn.disabled = true;
+        });
+
+        checkoutError.textContent = 'Processing your order...';
+
+        await placeOrder();
+
+        isProcessing = false;
+
+        paymentButtons.forEach(btn => {
+            btn.disabled = false;
+        });
+
     });
+
 });
+
 const closeButton = document.querySelector('.close-btn');
 
 if (closeButton) {
@@ -233,7 +256,19 @@ async function placeOrder() {
             })
         });
 
-        const data = await response.json();
+        const responseText = await response.text();
+
+        console.log("PHP Response:", responseText);
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch (error) {
+            console.error("Invalid JSON returned by PHP:", responseText);
+            alert("PHP Error:\n" + responseText);
+            return;
+        }
 
         if (!response.ok || !data.success) {
             alert(data.message || 'Unable to place order.');
@@ -242,12 +277,14 @@ async function placeOrder() {
 
         // Save order details for payment success page
         sessionStorage.setItem('completedOrder', JSON.stringify({
-            order_id: data.order_id,
-            order_date: data.order_date,
-            total: data.total,
-            delivery_method: selectedDelivery,
-            delivery_address: data.delivery_address
-        }));
+        order_id: data.order_id,
+        order_date: data.order_date,
+        total: data.total,
+        delivery_method: selectedDelivery,
+        delivery_address: data.delivery_address,
+        payment_method: data.payment_method,
+        payment_status: data.payment_status
+    }));
 
         sessionStorage.setItem(
             'completedOrderItems',
