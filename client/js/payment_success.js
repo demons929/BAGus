@@ -11,6 +11,9 @@ if (!order) {
     document.querySelector('.success-container').innerHTML = `
         <h1>No Order Information Found</h1>
         <p>Please return to the checkout page.</p>
+        <button class="home-button" onclick="goOrders()">
+            View My Orders
+        </button>
         <button class="home-button" onclick="goHome()">
             Back to Main Page
         </button>
@@ -18,13 +21,24 @@ if (!order) {
 } else {
 
     document.getElementById('order-number').textContent =
-        order.order_id;
+        order.order_id || '-';
 
     document.getElementById('order-date').textContent =
-        order.order_date;
+        order.order_date || '-';
+
+    // Display payment method and status
+    const pmEl = document.getElementById('payment-method');
+
+    if (pmEl) {
+        pmEl.textContent =
+            `${order.payment_method || '-'} (${order.payment_status || 'Paid'})`;
+    }
 
     document.getElementById('total-paid').textContent =
-        `RM${Number(order.total).toFixed(2)}`;
+        `RM${Number(order.total || 0).toFixed(2)}`;
+
+    document.getElementById('payment-method').textContent =
+    order.payment_method || '-';
 
     document.getElementById('delivery-method').textContent =
         order.delivery_method === 'express'
@@ -48,6 +62,7 @@ if (!order) {
         const image = document.createElement('img');
         image.src = `../../img/product/bag${productNumber}.jpg`;
         image.alt = item.name;
+
         image.onerror = () => {
             image.onerror = null;
             image.src = '../../img/bag.jpg';
@@ -60,7 +75,8 @@ if (!order) {
         name.textContent = item.name;
 
         const price = document.createElement('p');
-        price.textContent = `RM${Number(item.price).toFixed(2)} each`;
+        price.textContent =
+            `RM${Number(item.price).toFixed(2)} each`;
 
         details.append(name, price);
 
@@ -73,7 +89,7 @@ if (!order) {
         subtotal.textContent =
             `RM${Number(item.subtotal).toFixed(2)}`;
 
-        row.append(image, details, quantity, subtotal);
+        row.append(image, details, quantity, subtotal); 
         productList.appendChild(row);
     });
 
@@ -83,5 +99,5 @@ if (!order) {
 }
 
 function goHome() {
-    window.location.href = '../index.html';
+    window.location.href = 'main.html';
 }
