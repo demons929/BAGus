@@ -104,8 +104,6 @@ function displayOrders(orders) {
                     ${displayStatus}
                 </span>
             </td>
-
-            <td>View</td>
         `;
 
         orderTable.appendChild(row);
