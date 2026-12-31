@@ -46,7 +46,7 @@ if (!preg_match('/^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{6,8}$/', $passwo
     redirectWithError('Password must be 6-8 characters with at least 1 uppercase letter, 1 number, 1 special character, and no spaces.');
 }
 
-if (!in_array($gender, ['Male', 'Female'], true)) {
+if (!in_array($gender, ['Male', 'Female', 'Prefer not to say'], true)) {
     redirectWithError('Please select a valid gender.');
 }
 
