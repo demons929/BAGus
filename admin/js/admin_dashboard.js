@@ -34,8 +34,7 @@ function displayOrders(orders){
             <span class="status-text">
                 ${order.Order_Status === "Completed" ? "Delivered": order.Order_Status}
             </span>
-        </td>
-        <td>View</td>`;
+        </td>`;
         
 
         orderTable.appendChild(row);
